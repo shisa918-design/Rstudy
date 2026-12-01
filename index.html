@@ -1,1846 +1,630 @@
 <!DOCTYPE html>
-<html lang="ja" class="h-full">
+<html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>核医学検査学 過去問160問演習マスター</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            },
-            accent: {
-              500: '#06b6d4',
-              600: '#0891b2',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>放射線安全管理 過去問演習（全90問）</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
-    body { font-family: 'Noto Sans JP', sans-serif; }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --card-hover: #2a2a2a;
+      --text: #e0e0e0;
+      --muted: #9e9e9e;
+      --accent: #4dabf7;
+      --accent-bg: rgba(77, 171, 247, 0.15);
+      --correct: #40c057;
+      --correct-bg: rgba(64, 192, 87, 0.18);
+      --wrong: #fa5252;
+      --wrong-bg: rgba(250, 82, 82, 0.18);
+      --border: #333333;
     }
-    .custom-scrollbar::-webkit-scrollbar-track {
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.15rem;
+      margin: 0;
+      color: #fff;
+    }
+    .badge {
+      background: var(--accent-bg);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 480px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 16px;
+      transition: 0.15s;
+      color: #fff;
+      background: #2c2c2c;
+    }
+    button:hover:not(:disabled) {
+      background: #3a3a3a;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b192c;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #74c0fc;
+    }
+    .btn-outline {
       background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
     }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #2c2c2c;
       border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 16px;
     }
-    .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #475569;
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .q-multi-tag {
+      color: #fcc419;
+      font-weight: bold;
+    }
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 14px;
+      background: #252525;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-weight: 400;
+      font-size: 0.96rem;
+    }
+    .option-btn:hover:not(.locked) {
+      background: var(--card-hover);
+      border-color: #555;
+    }
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+      color: #fff;
+    }
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+      color: #fff;
+    }
+    .opt-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .option-btn.selected .opt-num { background: var(--accent); color: #000; }
+    .option-btn.correct .opt-num { background: var(--correct); color: #000; }
+    .option-btn.wrong .opt-num { background: var(--wrong); color: #fff; }
+    .feedback {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--correct-bg);
+      border: 1px solid var(--correct);
+      color: #8ce99a;
+    }
+    .feedback.ng {
+      display: block;
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong);
+      color: #ffa8a8;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .actions button { flex: 1; }
+    .hidden { display: none; }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+      margin: 12px 0;
+    }
+    .review-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      font-size: 0.9rem;
+    }
+    .review-item:first-child { border-top: none; }
+    .tag-ok { color: var(--correct); font-weight: bold; }
+    .tag-ng { color: var(--wrong); font-weight: bold; }
+    .range-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    input[type="number"] {
+      width: 72px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #121212;
+      color: #fff;
+      font-size: 0.95rem;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-full flex flex-col transition-colors duration-200">
-
-  <!-- ヘッダー -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur border-b border-slate-200 dark:border-slate-700 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center space-x-3 cursor-pointer" onclick="showDashboard()">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xl shadow-md">
-          核
-        </div>
-        <div>
-          <h1 class="font-bold text-lg leading-tight">核医学検査学 演習</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">全160問 診療放射線技師国家試験対策</p>
-        </div>
-      </div>
-      
-      <div class="flex items-center space-x-2">
-        <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700 transition" title="ダークモード切替">
-          <i id="theme-icon" class="fas fa-moon text-lg"></i>
-        </button>
-        <button onclick="showDashboard()" class="px-3 py-1.5 text-sm font-medium rounded-lg bg-indigo-50 dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-slate-600 transition">
-          <i class="fas fa-home mr-1"></i> ホーム
-        </button>
-      </div>
-    </div>
+<body>
+<div class="container">
+  <header>
+    <h1>放射線安全管理 過去問演習</h1>
+    <span class="badge" id="header-badge">全90問</span>
   </header>
 
-  <!-- メインコンテンツ -->
-  <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
+  <!-- スタート画面 -->
+  <div id="start-screen" class="card">
+    <p style="margin-top:0;">出題モードを選択してください（解答は赤丸の通りに設定済みです）。</p>
+    <div class="menu-grid">
+      <button class="btn-primary" onclick="startQuiz('all')">全90問を順番に解く</button>
+      <button onclick="startQuiz('random10')">ランダム 10問</button>
+      <button onclick="startQuiz('random20')">ランダム 20問</button>
+      <button id="wrong-btn" onclick="startQuiz('wrong')">間違えた問題のみ (0問)</button>
+    </div>
 
-    <!-- 1. ダッシュボード画面 -->
-    <div id="view-dashboard" class="space-y-6">
-      
-      <!-- 学習状況サマリー -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-3">
-          <div class="p-3 bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-xl">
-            <i class="fas fa-tasks text-xl"></i>
-          </div>
-          <div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">解答済み問題</div>
-            <div class="text-xl font-bold" id="stat-answered">0 / 160</div>
-          </div>
-        </div>
+    <div class="range-box">
+      <span>番号指定：</span>
+      <input type="number" id="range-start" min="1" max="90" value="1" />
+      <span>〜</span>
+      <input type="number" id="range-end" min="1" max="90" value="30" />
+      <button class="btn-outline" style="padding:8px 14px;" onclick="startQuiz('range')">開始</button>
+    </div>
 
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-3">
-          <div class="p-3 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-xl">
-            <i class="fas fa-chart-line text-xl"></i>
-          </div>
-          <div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">総合正答率</div>
-            <div class="text-xl font-bold" id="stat-accuracy">0%</div>
-          </div>
-        </div>
+    <div style="margin-top:16px; text-align:right;">
+      <button class="btn-outline" style="font-size:0.8rem; padding:6px 10px;" onclick="clearWrongHistory()">間違い履歴をリセット</button>
+    </div>
+  </div>
 
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-3">
-          <div class="p-3 bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 rounded-xl">
-            <i class="fas fa-bookmark text-xl"></i>
-          </div>
-          <div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">ブックマーク</div>
-            <div class="text-xl font-bold" id="stat-bookmarks">0</div>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-3">
-          <div class="p-3 bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 rounded-xl">
-            <i class="fas fa-exclamation-triangle text-xl"></i>
-          </div>
-          <div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">要復習問題</div>
-            <div class="text-xl font-bold" id="stat-wrong">0</div>
-          </div>
-        </div>
+  <!-- クイズ画面 -->
+  <div id="quiz-screen" class="hidden">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="card">
+      <div class="q-meta">
+        <span id="q-counter">1 / 90（問1）</span>
+        <span id="q-multi" class="q-multi-tag"></span>
       </div>
-
-      <!-- 設定 & 特殊モード -->
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-        <h2 class="font-bold text-base flex items-center text-slate-700 dark:text-slate-200">
-          <i class="fas fa-sliders-h mr-2 text-indigo-500"></i> 学習アシスト設定 & 特別モード
-        </h2>
-        
-        <div class="flex flex-wrap gap-4 items-center justify-between pt-1">
-          <div class="flex flex-wrap gap-4">
-            <label class="flex items-center space-x-2 text-sm cursor-pointer select-none">
-              <input type="checkbox" id="setting-shuffle-q" class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
-              <span>出題順をシャッフル</span>
-            </label>
-            <label class="flex items-center space-x-2 text-sm cursor-pointer select-none">
-              <input type="checkbox" id="setting-shuffle-o" class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
-              <span>選択肢をシャッフル</span>
-            </label>
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button onclick="startMode('random_all')" class="px-4 py-2 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-medium text-sm hover:from-indigo-700 hover:to-blue-700 shadow transition flex items-center">
-              <i class="fas fa-random mr-2"></i> 全160問ランダム演習
-            </button>
-            <button onclick="startMode('bookmarks')" class="px-4 py-2 bg-amber-500 text-white rounded-xl font-medium text-sm hover:bg-amber-600 shadow transition flex items-center">
-              <i class="fas fa-bookmark mr-2"></i> 保存した問題 (<span id="btn-bookmark-count">0</span>)
-            </button>
-            <button onclick="startMode('wrong')" class="px-4 py-2 bg-rose-500 text-white rounded-xl font-medium text-sm hover:bg-rose-600 shadow transition flex items-center">
-              <i class="fas fa-history mr-2"></i> 間違えた問題 (<span id="btn-wrong-count">0</span>)
-            </button>
-          </div>
-        </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options-box"></div>
+      <div class="feedback" id="feedback-box"></div>
+      <div class="actions">
+        <button class="btn-outline" onclick="backToMenu()">メニューへ</button>
+        <button id="submit-btn" class="btn-primary" onclick="checkAnswer()" disabled>回答する</button>
+        <button id="next-btn" class="btn-primary hidden" onclick="nextQuestion()">次の問題へ</button>
       </div>
+    </div>
+  </div>
 
-      <!-- 分野別セクション (8スライド) -->
+  <!-- 結果画面 -->
+  <div id="result-screen" class="hidden card">
+    <h2 style="margin-top:0; text-align:center;">演習結果</h2>
+    <div class="score-big" id="score-text">0 / 0</div>
+    <p id="score-rate" style="text-align:center; color:var(--muted); margin-top:0;"></p>
+    <div class="actions" style="margin-bottom:20px;">
+      <button class="btn-outline" onclick="backToMenu()">トップへ戻る</button>
+      <button id="retry-wrong-btn" class="btn-primary" onclick="retrySessionWrong()">今回間違えた問題だけ再挑戦</button>
+    </div>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { id: 1, q: "誤っているのはどれか。", opts: ["線量限度は患者の医療被ばくに適用される。", "急性放射線皮膚炎には、しきい線量が存在する。", "放射線検査法の選択では患者のリスクを考慮する。", "放射線被ばくを伴う医療行為は正当化されなければならない。", "防護の最適化は経済的・社会的要因を考慮しなければならない。"], ans: [1] },
+  { id: 2, q: "放射線防護について誤っているのはどれか。", opts: ["放射性医薬品を取り扱うときには鉛入り手袋を用いる。", "大量のγ線放出核種ではガラス容器に入れたあと鉛容器に入れる。", "ガンマ線による被ばく線量は線源からの距離の2乗に反比例する。", "低線量率治療用小線源を取り扱うときには鉗子やピンセットを用いる。", "遺伝子の研究に用いるベータ線の遮蔽には1cm厚程度のアクリル板で十分である。"], ans: [1] },
+  { id: 3, q: "( )に入る語句の組み合わせで正しいのはどれか。\n放射線防護体系の三原則は、放射線被ばくを伴ういかなる行為も(A)され、合理的に達成できるよう(B)され、(C)の被ばくは(D)を超えてはならない。", opts: ["A: 最適化 / B: 正当化 / C: 個人 / D: 線量限度", "A: 最適化 / B: 正当化 / C: 患者 / D: 線量拘束値", "A: 正当化 / B: 最適化 / C: 個人 / D: 線量限度", "A: 正当化 / B: 最適化 / C: 患者 / D: 線量限度", "A: 正当化 / B: 最適化 / C: 個人 / D: 線量拘束値"], ans: [3] },
+  { id: 4, q: "放射線防護に用いられる実用量はどれか。", opts: ["カーマ", "吸収線量", "等価線量", "個人線量当量", "預託実効線量"], ans: [4] },
+  { id: 5, q: "放射線防護体系の3原則に合致しないのはどれか。", opts: ["肺がんが疑われる患者に胸部造影CTを施行する。", "X線CTで自動曝射コントロール(AEC)を用いる。", "肝嚢胞の経時変化を3か月ごとにX線CTで評価する。", "放射線部看護師の被ばくはガラスバッジで管理する。", "検診目的の胸部CTでは通常診療より低いX線管電流を用いる。"], ans: [3] },
+  { id: 6, q: "放射線防護体系に対する考え方で正しいのはどれか。（2つ）", opts: ["医療被ばくは線量拘束値を超えてはならない。", "被ばくを伴う行為は正当化されなければならない。", "防護の正当化は経済的・社会的要因を考慮しなければならない。", "医療被ばくを除き、個人の被ばくは線量限度を超えてはならない。", "被ばく行為は最適化、正当化、線量限度の順に考慮しなければならない。"], ans: [2, 4] },
+  { id: 7, q: "X線CTの放射線防護体系における正当化で正しいのはどれか。", opts: ["検査目的の全身CT", "脳梗塞発症翌日の頭部CT", "逐次近似法を応用した画像再構成", "自動露出機構(AEC)を使用した胸部CT", "高ヘリカルピッチを使用した肺がん検査でのCT"], ans: [2] },
+  { id: 8, q: "放射線診療従事者の線量限度の組み合わせで誤っているのはどれか。（2つ）", opts: ["実効線量 → 100mSv/年", "緊急作業に係わる実効線量 → 100mSv", "女子についての実効線量 → 5mSv/3月", "妊娠中である女子の腹部表面等価線量 → 出産するまでの期間 1mSv", "皮膚における等価線量 → 500mSv/年"], ans: [1, 4] },
+  { id: 9, q: "放射線診療従事者に対する線量限度で正しい組み合わせはどれか。", opts: ["実効線量限度 → 20mSv/年", "女子の実効線量限度 → 20mSv/年", "目の水晶体の等価線量 → 300mSv/年", "緊急作業に対する実効線量限度 → 100mSv", "妊娠の申し出から出産までの腹部表面等価線量限度 → 1mSv"], ans: [4] },
+  { id: 10, q: "X線CTの被験者の線量限度はどれか。", opts: ["1mSv", "10mSv", "100mSv", "1000mSv", "規定なし"], ans: [5] },
+  { id: 11, q: "線量限度で正しいのはどれか。", opts: ["緊急作業の実効線量は150mSvである。", "皮膚の等価線量は1年につき350mSvである。", "妊娠中の女子腹部表面の等価線量は2mSvである。", "眼の水晶体の等価線量は1年につき100mSvである。", "実効線量は1年につき20mSvで5年間100mSvである。"], ans: [3] },
+  { id: 12, q: "放射線診療従事者の線量限度で正しいのはどれか。（2つ）", opts: ["実効線量限度は5年間ごとに100mSvである。", "女子の実効線量限度は3月ごとに5mSvである。", "緊急作業に係わる実効線量限度は50mSvである。", "眼の水晶体の等価線量限度は1年間につき500mSvである。", "妊娠中の女子の実効線量限度は妊娠の申し出から出産までの間に5mSvである。"], ans: [1, 2] },
+  { id: 13, q: "国際放射線防護委員会(ICRP)2007年勧告において、放射性核種による治療を受けた患者の介助者及び介護者（若年の子供と乳児は除く）の1事例当たりの線量拘束値はどれか。", opts: ["250μSv", "1mSv", "5mSv", "20mSv", "規定なし"], ans: [3] },
+  { id: 14, q: "国際放射線防護委員会(ICRP)2007年勧告の医療被ばくにおける診断参考レベルで正しいのはどれか。", opts: ["各施設が独自に設定する。", "放射線治療には適用しない。", "被ばくの正当化を目的とする。", "患者個人の線量拘束値である。", "診断参考レベルを超えて被ばくさせてはならない。"], ans: [2] },
+  { id: 15, q: "国際放射線防護委員会(ICRP)2007年勧告において胎児の確定的影響を考慮すべきしきい線量 [mGy] はどれか。", opts: ["1", "20", "100", "650", "2,500"], ans: [3] },
+  { id: 16, q: "組織荷重係数で正しいのはどれか。", opts: ["1よりも大きい", "放射線の種類によって異なる。", "確定的影響の線量評価に用いる。", "内部被ばくと外部被ばくとでは異なる。", "実効線量を定義するために導入された。"], ans: [5] },
+  { id: 17, q: "組織荷重係数(ICRP2007年勧告)が0.1を超えるのはどれか。（2つ）", opts: ["肺", "食道", "乳房", "甲状腺", "唾液腺"], ans: [1, 3] },
+  { id: 18, q: "ICRPの2007年勧告で組織荷重係数が最も小さいのはどれか。", opts: ["肺", "脳", "結腸", "生殖腺", "赤色骨髄"], ans: [2] },
+  { id: 19, q: "組織荷重係数(2007年勧告)が最も高いのはどれか。（2つ）", opts: ["胃", "食道", "結腸", "唾液腺", "甲状腺"], ans: [1, 3] },
+  { id: 20, q: "国際放射線防護委員会(ICRP)2007年勧告において陽子線の放射線荷重係数はどれか。", opts: ["1", "2", "2.5", "5", "20"], ans: [2] },
+  { id: 21, q: "放射線荷重係数が最も低いのはどれか。\nただし、放射線荷重係数は国際放射線防護委員会(ICRP)2007年勧告の値とする。", opts: ["α線", "γ線", "炭素線", "陽子線", "中性子線"], ans: [2] },
+  { id: 22, q: "内部被ばくに関する放射線防護の原則で重要でないのはどれか。", opts: ["閉じ込め", "集中", "希釈", "分散", "遮蔽"], ans: [5] },
+  { id: 23, q: "放射線の確率的影響はどれか。", opts: ["不妊", "脱毛", "発がん", "白内障", "皮膚紅斑"], ans: [3] },
+  { id: 24, q: "放射線の確率的影響はどれか。", opts: ["脱毛", "皮膚紅斑", "永久不妊", "染色体異常", "白血球減少"], ans: [4] },
+  { id: 25, q: "放射線の影響でしきい値があるのはどれか。（2つ）", opts: ["脱毛", "肺がん", "白内障", "白血病", "遺伝的影響"], ans: [1, 3] },
+  { id: 26, q: "フィルムバッジと比較してガラス線量計の特徴で誤っているのはどれか。（2つ）", opts: ["エネルギー依存性が大きい", "湿度の影響を受けにくい", "反復使用が可能である", "方向依存性が大きい", "測定上限が高い"], ans: [1, 4] },
+  { id: 27, q: "個人管理被ばく線量測定器具の中で湿度の影響を最も受けにくいのはどれか。", opts: ["ガラス線量計", "フィルムバッジ", "電子ポケット線量計", "直接式ポケット線量計", "熱ルミネセンス線量計"], ans: [1] },
+  { id: 28, q: "放射線治療室への一時立ち入り者の個人被ばく測定に最も適しているのはどれか。", opts: ["ガラスバッジ", "ポケット線量計", "サーベイメータ", "フィルムバッジ", "ハンドフットクロスモニタ"], ans: [2] },
+  { id: 29, q: "ガラス線量計で正しいのはどれか。（2つ）", opts: ["蛍光作用を利用して測定する。", "個人積算被ばく線量の測定に適さない。", "エネルギー依存性が大きい。", "リアルタイムに測定結果が得られる。", "測定可能な線量の下限は0.01mSv程度である。"], ans: [1, 5] },
+  { id: 30, q: "個人被ばく線量計の装着で誤っているのはどれか。", opts: ["IVRでは頭頸部にも装着する。", "プロテクタの内側に装着する。", "原則として男女ともに同じ位置に装着する。", "最も多く被ばくすると思われる部位にも装着する。", "指の局所被ばく測定にはリングバッジを装着する。"], ans: [3] },
+  { id: 31, q: "個人被ばく線量計で蛍光量を用いるのはどれか。", opts: ["OSL線量計", "フィルムバッジ", "アラームメータ", "固体飛跡検出器", "直接式ポケット線量計"], ans: [1] },
+  { id: 32, q: "蛍光ガラス線量計の特徴で正しいのはどれか。（2つ）", opts: ["繰り返し測定が可能である。", "検出器下限値は1mSvである。", "長期間の積算線量が測定できる。", "蛍光ガラス素子はGaイオンを含有する。", "蛍光ガラス素子を赤外線で刺激することによって蛍光を発する。"], ans: [1, 3] },
+  { id: 33, q: "誤っている組み合わせはどれか。", opts: ["フィルムバッジ ――― 個人の月間被ばく線量測定", "ポケット線量計 ――― 緊急作業時の個人被ばく線量測定", "電離箱式サーベイメータ ――― 居住区内の境界での空間線量率測定", "ヒューマンカウンタ ――― 体内被ばく線量の測定", "キュリーメーター ――― 床の表面汚染密度の測定"], ans: [5] },
+  { id: 34, q: "正しい組み合わせはどれか。（2つ）", opts: ["個人被ばく線量の測定 ――― 蛍光ガラス線量計", "体内被ばく線量の測定 ――― GM計数管式サーベイメータ", "床の表面汚染密度測定 ――― キュリーメータ", "排気口の空気濃度測定 ――― ウェル型シンチレーションカウンタ", "管理区域内の空間線量率測定 ――― 電離箱式サーベイメータ"], ans: [1, 5] },
+  { id: 35, q: "放射線測定の組み合わせで誤っているのはどれか。", opts: ["X線 ――― フィルムバッジ", "中性子 ――― 2πガスフロー計数管", "241Am ――― Si表面障壁半導体検出器", "14C ――― Si(Li)検出器", "3H ――― 液体シンチレーションカウンタ"], ans: [4] },
+  { id: 36, q: "正しい組み合わせはどれか。（2つ）", opts: ["個人被ばく線量測定 ――― ガンマプローブ", "作業台の表面汚染密度測定 ――― GMサーベイメータ", "管理区域内の空気線量測定 ――― ハンドフットクロスモニタ", "空気中の放射性同位元素濃度測定 ――― フロアモニタ", "排液中の放射性同位元素濃度測定 ――― ウェル型シンチレーションカウンタ"], ans: [2, 5] },
+  { id: 37, q: "誤っている組み合わせはどれか。", opts: ["床面の汚染検査 ――― GMサーベイメータ", "個人の体内被ばく線量測定 ――― ハンドフットクロスモニタ", "汚染廃液の放射線濃度測定 ――― シンチレーション検出器", "作業区域の空気線量率測定 ――― 電離箱式サーベイメータ", "空気中放射性核種濃度測定 ――― 可搬型ダストサンプラ"], ans: [2] },
+  { id: 38, q: "内部被ばく測定で正しいのはどれか。", opts: ["放射性同位元素を取り扱う場合には1年を超えないごとに1回測定する。", "バイオアッセイ法は尿中に排泄される放射性同位元素を測定する。", "内部被ばくの恐れがある場合には1年を超えないごとに1回測定する。", "放射性物質の摂取量を実効線量係数で除した値が内部被ばく実効線量である。", "体内に摂取された放射性同位元素がα線を放出する場合はホールボディカウンタを用いる。"], ans: [2] },
+  { id: 39, q: "測定機器と測定対象の組み合わせで正しいのはどれか。", opts: ["レムカウンター ――― 排液中の放射性同位元素濃度", "フリッケ線量計 ――― 個人被ばく線量", "固体飛跡検出器 ――― 排気中の放射性同位元素濃度", "GMサーベイメーター ――― 作業台の表面汚染密度", "ハンドフットクロスモニター ――― 管理区域内の空間線量率"], ans: [4] },
+  { id: 40, q: "放射線測定器と使用用途の組み合わせで正しいのはどれか。", opts: ["TLD ――― 個人の内部被ばく線量測定", "ガラス線量計 ――― 排水中の放射性同位元素濃度測定", "GM管式サーベイメータ ――― X線診療室の漏洩線量測定", "電離箱式サーベイメータ ――― 管理区域床面の表面汚染測定", "NaI(Tl)シンチレーション式サーベイメータ ――― 環境の空間線量率測定"], ans: [5] },
+  { id: 41, q: "内部被ばく管理に関係ないのはどれか。", opts: ["MIRD法", "預託等価線量", "体外計測法", "バイオアッセイ法", "フィルム法"], ans: [5] },
+  { id: 42, q: "β線排水モニタリングに最も適した放射線検出器はどれか。", opts: ["電離箱式", "GM計数管", "3He比例計数管", "NaI(Tl)シンチレータ", "プラスチックシンチレータ"], ans: [5] },
+  { id: 43, q: "X線撮影で患者の被ばく線量を軽減する効果がないのはどれか。（2つ）", opts: ["X線管とフィルムとの距離を短くする", "高感度増感紙を用いる", "高電圧で撮影する", "グリッドを用いる", "照射野を絞る"], ans: [1, 4] },
+  { id: 44, q: "放射線被ばくについて正しいのはどれか。（2つ）", opts: ["放射線被ばくによる悪性腫瘍の発生には、しきい値が定められている。", "医療被ばくに線量限度はない。", "X線検査時の生殖腺防護は患者の年齢を問わず実施する。", "撮影に用いるX線束はフィルムの大きさ以内にする。", "わが国の国民一人あたりの自然放射線による被ばく線量は5mSv"], ans: [2, 4] },
+  { id: 45, q: "乳幼児の胸部正面単純X線撮影時の方法で被ばく線量を必ずしも低減させないのはどれか。", opts: ["焦点皮膚間距離を長くとる", "付加フィルタを使用する", "照射野をできるだけ絞る", "グリッドを使用する", "高感度フィルムを用いる"], ans: [4] },
+  { id: 46, q: "医療被ばくでないのはどれか。", opts: ["X線CTを受けた患者の被ばく", "胃集団検診時の被験者の被ばく", "組織内照射用線源挿入時の術者の被ばく", "幼児のX線CT撮影時に付き添った家族の被ばく", "脳血流SPECT標準データベース作成時のボランティアの被ばく"], ans: [3] },
+  { id: 47, q: "放射線被ばくで誤っているのはどれか。", opts: ["放射性ヨードによる内部被ばくは甲状腺に生じる。", "ラドンガスによる主な被ばくは外部被ばくである。", "外部被ばく線量は線源からの距離の2乗に反比例する。", "β線による外部被ばくの遮蔽は数mm厚のアルミ板で可能である。", "体内に取り込まれた放射性物質の有効半減期は物理的半減期より短くなる。"], ans: [2] },
+  { id: 48, q: "局所被ばくの場合に実効線量が最も低い組み合わせはどれか。\nただし、放射線荷重係数、組織荷重係数はICRP2007年勧告の値とする。", opts: ["食道 ――― 光子", "乳房 ――― 電子", "唾液腺 ――― 陽子", "甲状腺 ――― α粒子", "生殖腺 ――― 中性子線"], ans: [3] },
+  { id: 49, q: "公衆被ばくとみなされるのはどれか。", opts: ["ジェット機のパイロットの被ばく", "放射線業務従事者の胎児の被ばく", "X線撮影された患者の介護者の被ばく", "X線を用いた臨床研究の志願者の被ばく", "放射性同位元素を利用する研究者の被ばく"], ans: [2] },
+  { id: 50, q: "国際放射線防護委員会(ICRP)2007年勧告において職業被ばくとみなされるのはどれか。", opts: ["宇宙飛行士の宇宙線被ばく", "胸部集団検診時の被験者の被ばく", "PET研究のボランティアの被ばく", "X線撮影時に患者を介護する家族の被ばく", "旅行添乗員の航空機頻繁利用による被ばく"], ans: [1] },
+  { id: 51, q: "X線撮影で患者の皮膚の吸収線量が低下するのはどれか。ただし、他の条件は一定とする。", opts: ["照射野を広くする", "低電圧で撮影する", "管電流を大きくする", "付加フィルタを使用する", "高格子比のグリッドを使用する"], ans: [4] },
+  { id: 52, q: "線量限度が適用される被ばくはどれか。（2つ）", opts: ["患者を介助する家族の被ばく", "生物医学研究の志願者の被ばく", "放射線施設の近隣住民の被ばく", "画像誘導放射線治療の患者の被ばく", "診療放射線技師の業務に伴う被ばく"], ans: [3, 5] },
+  { id: 53, q: "医療被ばくを低減させるのはどれか。", opts: ["X線撮影時のグリッド使用", "PET撮影終了後の退出制限", "IVR術者の放射線防護衣着用", "高パルスレートX線透視の使用", "123I-MIBGシンチグラフィ前のヨウ素剤投与"], ans: [5] },
+  { id: 54, q: "131Iを400MBq投与された患者から2mの距離で1時間同席した場合の被ばく線量 [μSv] に最も近い値はどれか。ただし、1cm線量当量率定数は 0.065 μSv・m²・MBq⁻¹・h⁻¹ である。", opts: ["0.65", "1.3", "6.5", "13", "65"], ans: [3] },
+  { id: 55, q: "18Fを200MBq投与された患者から2.0mの距離で30分間同席した場合の被ばく線量 [μSv] に最も近い値はどれか。ただし、18Fの線量当量率定数は 0.14 μSv・m²・MBq⁻¹・h⁻¹ である。", opts: ["3.5", "5.7", "7.0", "14", "28"], ans: [1] },
+  { id: 56, q: "100MBqの18F線源から2m離れた地点で毎回15分間、年間80回の18F-FDG腫瘍PETを行った従事者の年間被ばく線量 [μSv] に最も近い値はどれか。ただし、18Fの線量当量率定数は 0.14 μSv・m²・MBq⁻¹・h⁻¹ である。", opts: ["7", "56", "70", "140", "280"], ans: [3] },
+  { id: 57, q: "不均等被ばくを算出する式 HEE = 0.08Ha + 0.44Hb + 0.45Hc + 0.03Hm について正しいのはどれか。", opts: ["HEEは等価線量である。", "Haは線量計を胸部に装着した1cm線量当量である。", "Hbは線量計を頭頸部に装着した1cm線量当量である。", "Hcは線量計を腹部に装着した1cm線量当量である。", "Hmは線量計を手指に装着した1cm線量当量である。"], ans: [4] },
+  { id: 58, q: "198Auグレイン 1,500MBq を永久刺入された患者から2mの距離で1時間介助を行う看護師の被ばく線量 [μSv] に最も近いのはどれか。\nただし、患者の体内における減弱は考慮しないものとし、実効線量率定数は 0.0576 μSv・m²・MBq⁻¹・h⁻¹ とする。", opts: ["21.6", "43.2", "86.4", "172.8", "345.6"], ans: [1] },
+  { id: 59, q: "放射線とその遮蔽材料との組み合わせで誤っているのはどれか。", opts: ["X線 ――― 鉛", "α線 ――― 厚紙", "β線 ――― アクリル板", "γ線 ――― コンクリート", "中性子線 ――― タングステン"], ans: [5] },
+  { id: 60, q: "放射線と遮蔽物質の組み合わせで誤っているのはどれか。", opts: ["α線 ――― 紙", "β⁻線 ――― プラスチック", "β⁺線 ――― アルミニウム", "γ線 ――― 鉛", "X線 ――― タングステン"], ans: [3] },
+  { id: 61, q: "18F-FDGからの線量を1/16に遮蔽するために必要な鉛厚 [mm] はどれか。\nただし、18Fに対する鉛の半価層を4.1mmとする。", opts: ["8.2", "12.3", "16.4", "20.5", "24.6"], ans: [3] },
+  { id: 62, q: "192Ir線源の放射線が1/3に減衰したときに線源交換を行うこととした。交換日に最も近い日数はどれか。\nただし、192Irの半減期を74日とし、loge2 = 0.693、loge3 = 1.099 とする。", opts: ["100", "110", "120", "130", "140"], ans: [3] },
+  { id: 63, q: "99mTcに対する鉛の半価層を1.4mmとした場合、線量を1/2⁸にするための鉛厚は何mmか。", opts: ["2.8", "5.6", "8.4", "11.2", "14.0"], ans: [4] },
+  { id: 64, q: "半減期がtの放射性同位元素でその放射能が1/16に減衰するまでに要する時間はどれか。", opts: ["2t", "3t", "4t", "8t", "16t"], ans: [3] },
+  { id: 65, q: "医療用192Ir線源を360GBq購入した。この線源が120GBqになるまで使用する場合、およそ何日後に交換すればよいか。ただし、192Irの半減期を74日とし、loge2 = 0.693、loge3 = 1.099 とする。", opts: ["100", "120", "140", "180", "220"], ans: [2] },
+  { id: 66, q: "192Ir線源の放射線が1/3に減衰したときに線源交換を行うこととした。交換日に最も近い日数はどれか。\nただし、192Irの半減期を74日とし、loge2 = 0.693、loge3 = 1.099 とする。", opts: ["100", "110", "120", "130", "140"], ans: [3] },
+  { id: 67, q: "放射線防護に用いられる線量定義で誤っているのはどれか。", opts: ["吸収線量は物質単位質量あたり付与されるエネルギー量である。", "等価線量は吸収線量に放射線荷重係数を乗じた値である。", "実効線量は等価線量に組織荷重係数を乗じた値の加算である。", "預託実効線量は体内被ばくの線量評価に用いられる。", "集団実効線量は集団の一人当たりの平均線量である。"], ans: [5] },
+  { id: 68, q: "等価線量を算出するのに必要なのはどれか。（2つ）", opts: ["組織重量", "線質係数", "組織荷重係数", "放射線荷重係数", "組織の平均吸収線量"], ans: [4, 5] },
+  { id: 69, q: "非密封放射性同位元素の取り扱いについて誤っているのはどれか。（2つ）", opts: ["注射シリンジの外側にシールドを装着する。", "分注の際には常にバイアル内を陽圧にする。", "131I経口用カプセルは素手で扱ってもよい。", "注射の際にはゴム手袋を着用する。", "注射部位の周囲にポリエチレンろ紙を敷く。"], ans: [2, 3] },
+  { id: 70, q: "非密封放射性同位元素の取り扱いで誤っているのはどれか。", opts: ["131Iカプセルはピンセットで扱う。", "ビニールろ紙を作業台に敷く。", "ゴム手袋を着用する。", "作業台は陽圧にする。", "作業時間を短縮する。"], ans: [4] },
+  { id: 71, q: "非密封放射線源の取り扱いで誤っているのはどれか。", opts: ["調剤を行うフード内を陰圧とする。", "液体状線源取り扱い時は受け皿を使用する。", "液体状線源取り扱い時はゴム手袋を着用する。", "固体状の線源は素手で扱うことができる。", "粉末状線源の取り扱いはグローブボックス内で行う。"], ans: [4] },
+  { id: 72, q: "γ線源の取り扱いで正しいのはどれか。（2つ）", opts: ["作業時間を短縮する。", "近接して線源を取り扱う。", "模擬線源で操作法を訓練する。", "原子番号の低い物質で遮蔽する。", "線源から離れた位置に遮蔽物を設ける。"], ans: [1, 3] },
+  { id: 73, q: "非密封線源の安全管理と取り扱いについて正しいのはどれか。", opts: ["除染処理は汚染箇所の外側から中心部に向けて行う。", "管理区域内の床面や壁は液体が浸透しやすい材質とする。", "ポリエチレンろ紙はポリエチレン側が上側になるように敷く。", "管理区域内では放射性核種を取り扱っていなければ飲食をしてもよい。", "ハンドフットクロスモニタ使用時にはスリッパを脱いで汚染の有無を確認する。"], ans: [1] },
+  { id: 74, q: "非密封放射性同位元素使用施設の安全管理で正しいのはどれか。", opts: ["管理区域内は外気より陽圧に保つ。", "床材は液体が浸透しやすいものとする。", "グローブボックス内は室内空気より陽圧に保つ。", "汚染検査室は使用施設等の出入り口付近に設置する。", "すべての施設で排気設備を設けなければならない。"], ans: [4] },
+  { id: 75, q: "放射能汚染を伴う緊急被ばく医療で誤っているのはどれか。", opts: ["ゴム手袋を二重に着用する。", "汚染よりも救命処置が優先される。", "個人の線量計はフィルムバッジを用いる。", "汚染部位の特定よりも脱衣が優先される。", "専用のディスポーザブルガウンを着用する。"], ans: [3] },
+  { id: 76, q: "放射性同位元素の表面汚染の測定法で適切なのはどれか。（2つ）", opts: ["希釈法", "オートラジオグラフィ法", "サーベイメータ法", "スミア法", "乾燥法"], ans: [3, 4] },
+  { id: 77, q: "放射能汚染の拡大を防ぐ方法で誤っているのはどれか。", opts: ["調剤を行うフード内を陽圧とする。", "床は液体が浸透しにくい材料を用いる。", "液体状の線源を入れる容器をこぼれにくい構造とする。", "作業時に受け皿、吸収材を使用する。", "作業台の表面をあらかじめポリエチレンろ紙で覆う。"], ans: [1] },
+  { id: 78, q: "表面汚染密度の測定に用いられないのはどれか。", opts: ["フロアモニタ", "電離箱式サーベイメータ", "GM管式サーベイメータ", "ハンドフットクロスモニタ", "比例計数管式サーベイメータ"], ans: [2] },
+  { id: 79, q: "表面汚染の管理で正しいのはどれか。（2つ）", opts: ["傷口の汚染は直ちに温流水で洗い流す。", "体内摂取防止には乾燥除染が有効である。", "皮膚の除染には消毒用エタノールを用いる。", "表面汚染の検出にはスミア法が有効である。", "表面密度限度の5分の1以下であれば管理区域外へ持ち出してよい。"], ans: [1, 4] },
+  { id: 80, q: "スミア法と関係がないのはどれか。", opts: ["ろ紙", "計数効率", "ふき取り効率", "ふき取り面積 100cm²", "ダストサンプラ"], ans: [5] },
+  { id: 81, q: "液体状の放射性同位元素の除染について誤っているのはどれか。", opts: ["汚染場所に人が立ち入らないための措置を行う。", "鉗子やピンセットを用いて除染作業を行う。", "汚染箇所をドライヤーで乾燥させる。", "除染作業員の被ばく線量を監視する。", "短半減期核種の場合に減衰法を用いる。"], ans: [3] },
+  { id: 82, q: "非密封放射性同位元素の除染作業で正しいのはどれか。", opts: ["早期に行う。", "乾式作業で行う。", "高レベルから低レベルの順に行う。", "長半減期の場合は減衰法を用いる。", "汚染区域の中心から外側に向けて行う。"], ans: [1] },
+  { id: 83, q: "放射能汚染拡大防止策で正しいのはどれか。", opts: ["除染は乾燥法を用いる。", "固体状の非密封線源を素手で扱う。", "調剤を行うフード内を陽圧とする。", "床は液体が浸透しやすい材料とする。", "液体状線源の取り扱いは受け皿を使用する。"], ans: [5] },
+  { id: 84, q: "放射能汚染除去で誤っているのはどれか。", opts: ["汚染箇所を明示する。", "化学的に活性な除染剤を優先する。", "皮膚の除染剤として中性剤を用いる。", "傷口が汚染された場合には出血を促す。", "汚染レベルの低い方から高い方に向かって除染する。"], ans: [2] },
+  { id: 85, q: "施設の放射能汚染防止策で誤っているのはどれか。", opts: ["管理区域内での飲食を禁止する。", "排気フィルタを定期的に交換する。", "排気口は高い煙突や建物の高層部に設置する。", "管理区域内の気圧を外気よりわずかに陽圧になるように調節する。", "排気口から排出する空気中の放射能濃度をガスモニタで監視する。"], ans: [4] },
+  { id: 86, q: "放射線事故時の対応で応急措置の原則に含まれないのはどれか。", opts: ["通報", "安全保持", "安全教育", "拡大防止", "過大評価"], ans: [3] },
+  { id: 87, q: "放射性同位元素による表面汚染で正しいのはどれか。（2つ）", opts: ["ふき取り面積は10cm²である。", "固着性汚染の場合はスミア法を用いる。", "α線を放出する核種の汚染密度限度は 4Bq/cm² である。", "β線を放出する核種の汚染密度限度は 40Bq/cm² である。", "表面が浸透性の材質ではふき取り効率が非浸透性よりも高い。"], ans: [3, 4] },
+  { id: 88, q: "表面汚染の管理で正しいのはどれか。（2つ）", opts: ["γ線を放出する核種の汚染密度限度は 4Bq/cm² である。", "β線を放出する核種の汚染密度限度は 40Bq/cm² である。", "β線放出核種の表面汚染測定にはBF3比例計数管を使用する。", "α線放出核種の表面汚染測定には端窓型GM計数管を使用する。", "表面密度限度の 1/10 を超えるものは管理区域からみだりに持ち出さない。"], ans: [2, 5] },
+  { id: 89, q: "放射線同位元素に汚染されたものの廃棄方法で正しい組み合わせはどれか。", opts: ["消毒綿 ――― 不燃物容器", "注射針 ――― 可燃物容器", "ゴム手袋 ――― 難燃物容器", "ガラスバイアル ――― 難燃物容器", "プラスチック製注射筒 ――― 不燃物容器"], ans: [3] },
+  { id: 90, q: "放射性廃棄物の分類で難燃物として扱われるのはどれか。", opts: ["ろ紙", "ゴム手袋", "塩ビ製スリッパ", "ペーパータオル", "テフロンチューブ"], ans: [2] }
+];
+
+const STORAGE_KEY = "rad_safety_wrong_ids_v1";
+let sessionQuestions = [];
+let currentIndex = 0;
+let selectedOpts = [];
+let sessionResults = [];
+
+function getWrongIds() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveWrongIds(ids) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...new Set(ids)]));
+  updateWrongButton();
+}
+
+function updateWrongButton() {
+  const wrongIds = getWrongIds();
+  const btn = document.getElementById("wrong-btn");
+  btn.textContent = `間違えた問題のみ (${wrongIds.length}問)`;
+  btn.disabled = wrongIds.length === 0;
+}
+
+function clearWrongHistory() {
+  localStorage.removeItem(STORAGE_KEY);
+  updateWrongButton();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(mode) {
+  if (mode === "all") {
+    sessionQuestions = [...QUESTIONS];
+  } else if (mode === "random10") {
+    sessionQuestions = shuffle(QUESTIONS).slice(0, 10);
+  } else if (mode === "random20") {
+    sessionQuestions = shuffle(QUESTIONS).slice(0, 20);
+  } else if (mode === "wrong") {
+    const wrongIds = getWrongIds();
+    sessionQuestions = QUESTIONS.filter(q => wrongIds.includes(q.id));
+  } else if (mode === "range") {
+    let s = parseInt(document.getElementById("range-start").value, 10) || 1;
+    let e = parseInt(document.getElementById("range-end").value, 10) || 90;
+    s = Math.max(1, Math.min(90, s));
+    e = Math.max(s, Math.min(90, e));
+    sessionQuestions = QUESTIONS.filter(q => q.id >= s && q.id <= e);
+  }
+
+  if (sessionQuestions.length === 0) return;
+
+  currentIndex = 0;
+  sessionResults = [];
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = sessionQuestions[currentIndex];
+  selectedOpts = [];
+
+  document.getElementById("header-badge").textContent = `${currentIndex + 1} / ${sessionQuestions.length}`;
+  document.getElementById("progress-fill").style.width = `${(currentIndex / sessionQuestions.length) * 100}%`;
+  document.getElementById("q-counter").textContent = `問題 ${currentIndex + 1} / ${sessionQuestions.length}（元番号：問${item.id}）`;
+  document.getElementById("q-multi").textContent = item.ans.length > 1 ? `※ ${item.ans.length}つ選択` : "";
+  document.getElementById("q-text").textContent = item.q;
+
+  const box = document.getElementById("options-box");
+  box.innerHTML = "";
+
+  item.opts.forEach((optText, idx) => {
+    const num = idx + 1;
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = `<span class="opt-num">${num}</span><span>${optText}</span>`;
+    btn.onclick = () => toggleOption(num, item.ans.length);
+    btn.dataset.num = num;
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById("feedback-box");
+  fb.className = "feedback";
+  fb.textContent = "";
+
+  document.getElementById("submit-btn").classList.remove("hidden");
+  document.getElementById("submit-btn").disabled = true;
+  document.getElementById("next-btn").classList.add("hidden");
+}
+
+function toggleOption(num, maxSelect) {
+  const buttons = document.querySelectorAll(".option-btn");
+  if (buttons[0].classList.contains("locked")) return;
+
+  if (maxSelect === 1) {
+    selectedOpts = [num];
+  } else {
+    if (selectedOpts.includes(num)) {
+      selectedOpts = selectedOpts.filter(n => n !== num);
+    } else {
+      if (selectedOpts.length >= maxSelect) {
+        selectedOpts.shift();
+      }
+      selectedOpts.push(num);
+    }
+  }
+
+  buttons.forEach(btn => {
+    const bNum = parseInt(btn.dataset.num, 10);
+    btn.classList.toggle("selected", selectedOpts.includes(bNum));
+  });
+
+  document.getElementById("submit-btn").disabled = selectedOpts.length !== maxSelect;
+}
+
+function checkAnswer() {
+  const item = sessionQuestions[currentIndex];
+  const sortedSel = [...selectedOpts].sort((a, b) => a - b);
+  const sortedAns = [...item.ans].sort((a, b) => a - b);
+  const isCorrect = JSON.stringify(sortedSel) === JSON.stringify(sortedAns);
+
+  const buttons = document.querySelectorAll(".option-btn");
+  buttons.forEach(btn => {
+    btn.classList.add("locked");
+    const bNum = parseInt(btn.dataset.num, 10);
+    if (sortedAns.includes(bNum)) {
+      btn.classList.add("correct");
+    } else if (sortedSel.includes(bNum)) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  let wrongIds = getWrongIds();
+  if (isCorrect) {
+    wrongIds = wrongIds.filter(id => id !== item.id);
+  } else {
+    wrongIds.push(item.id);
+  }
+  saveWrongIds(wrongIds);
+
+  sessionResults.push({
+    item,
+    selected: sortedSel,
+    isCorrect
+  });
+
+  const fb = document.getElementById("feedback-box");
+  fb.className = `feedback ${isCorrect ? "ok" : "ng"}`;
+  fb.textContent = isCorrect
+    ? `正解！（正答：${sortedAns.join("・")}）`
+    : `不正解… 正答は「${sortedAns.join("・")}」です。`;
+
+  document.getElementById("submit-btn").classList.add("hidden");
+  const nextBtn = document.getElementById("next-btn");
+  nextBtn.textContent = currentIndex + 1 < sessionQuestions.length ? "次の問題へ" : "結果を見る";
+  nextBtn.classList.remove("hidden");
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < sessionQuestions.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+  document.getElementById("header-badge").textContent = "完了";
+
+  const correctCount = sessionResults.filter(r => r.isCorrect).length;
+  const total = sessionResults.length;
+  const rate = Math.round((correctCount / total) * 100);
+
+  document.getElementById("score-text").textContent = `${correctCount} / ${total}`;
+  document.getElementById("score-rate").textContent = `正答率：${rate}%`;
+
+  const wrongInSession = sessionResults.filter(r => !r.isCorrect);
+  document.getElementById("retry-wrong-btn").disabled = wrongInSession.length === 0;
+
+  const list = document.getElementById("review-list");
+  list.innerHTML = sessionResults.map(r => `
+    <div class="review-item">
       <div>
-        <h2 class="font-bold text-lg text-slate-800 dark:text-slate-100 mb-4 flex items-center">
-          <i class="fas fa-layer-group text-indigo-500 mr-2"></i> 分野別演習（各20問）
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="section-grid">
-          <!-- JSで動的生成 -->
-        </div>
+        <span class="${r.isCorrect ? "tag-ok" : "tag-ng"}">${r.isCorrect ? "○ 正解" : "× 不正解"}</span>
+        <strong>【問${r.item.id}】</strong> ${r.item.q.split("\n")[0]}
+      </div>
+      <div style="color:var(--muted); font-size:0.85rem; margin-top:4px;">
+        あなたの回答：${r.selected.join("・")} ／ 正答：${r.item.ans.join("・")}
       </div>
     </div>
-
-    <!-- 2. クイズプレイ画面 -->
-    <div id="view-quiz" class="hidden max-w-3xl mx-auto space-y-6">
-      
-      <!-- クイズプログレスバー & ヘッダー -->
-      <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <button onclick="showDashboard()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
-            <i class="fas fa-arrow-left text-lg"></i>
-          </button>
-          <div>
-            <span id="quiz-category-badge" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">
-              カテゴリー
-            </span>
-            <span id="quiz-progress-text" class="text-xs text-slate-500 dark:text-slate-400 ml-2">問題 1 / 20</span>
-          </div>
-        </div>
-
-        <button id="quiz-bookmark-btn" onclick="toggleBookmarkCurrent()" class="text-slate-400 hover:text-amber-500 text-xl transition">
-          <i class="far fa-bookmark"></i>
-        </button>
-      </div>
-
-      <!-- プログレスバー -->
-      <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-        <div id="quiz-progress-bar" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
-      </div>
-
-      <!-- 問題カード -->
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-md space-y-6">
-        
-        <div class="flex items-start justify-between gap-3">
-          <h3 id="quiz-question-text" class="text-base md:text-lg font-bold leading-relaxed text-slate-800 dark:text-slate-100">
-            問題文がここに入ります
-          </h3>
-          <span id="quiz-multi-badge" class="shrink-0 px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">
-            単一選択
-          </span>
-        </div>
-
-        <!-- 選択肢リスト -->
-        <div id="quiz-options-container" class="space-y-3">
-          <!-- JSで動的生成 -->
-        </div>
-
-        <!-- 判定・解説領域 (回答後に表示) -->
-        <div id="quiz-explanation-box" class="hidden p-5 rounded-xl border space-y-3">
-          <div class="flex items-center space-x-2 font-bold text-lg" id="quiz-result-title">
-            <!-- JSで動的生成 -->
-          </div>
-          <div id="quiz-explanation-text" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap border-t pt-3 border-slate-200 dark:border-slate-700">
-            <!-- 解説文 -->
-          </div>
-        </div>
-
-        <!-- 操作ボタン -->
-        <div class="flex justify-end space-x-3 pt-2">
-          <button id="btn-submit-answer" onclick="submitAnswer()" class="w-full md:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md transition">
-            回答を送信
-          </button>
-          <button id="btn-next-question" onclick="nextQuestion()" class="hidden w-full md:w-auto px-6 py-3 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-sm rounded-xl shadow-md transition">
-            次の問題へ <i class="fas fa-chevron-right ml-1"></i>
-          </button>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 3. 結果サマリー画面 -->
-    <div id="view-result" class="hidden max-w-2xl mx-auto space-y-6">
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 border border-slate-200 dark:border-slate-700 shadow-lg text-center space-y-6">
-        <div class="inline-flex p-4 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-2">
-          <i class="fas fa-award text-4xl"></i>
-        </div>
-        <h2 class="text-2xl font-bold">演習終了！</h2>
-        
-        <div class="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-xl space-y-2 border border-slate-100 dark:border-slate-800">
-          <div class="text-xs text-slate-500 dark:text-slate-400">正解率</div>
-          <div class="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400" id="result-score-percent">0%</div>
-          <div class="text-sm text-slate-600 dark:text-slate-300" id="result-score-detail">20問中 18問正解</div>
-        </div>
-
-        <div class="flex flex-col md:flex-row gap-3 pt-2">
-          <button onclick="restartCurrentQuiz()" class="flex-1 px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow transition">
-            <i class="fas fa-redo mr-2"></i> もう一度解く
-          </button>
-          <button onclick="showDashboard()" class="flex-1 px-4 py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-bold text-sm rounded-xl transition">
-            <i class="fas fa-th-large mr-2"></i> 分野一覧に戻る
-          </button>
-        </div>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- 全160問のデータベース & アプリロジック -->
-  <script>
-    // --- 160問 全問題データ ---
-    const rawQuizData = [
-      // === スライド1: PET装置 (20問) ===
-      {
-        id: "pet_1", slide: 1, category: "PET装置",
-        question: "1 PET で誤っているのはどれか。",
-        options: ["1. 消滅放射線を測定する。", "2. 同時計数によってデータを収集する。", "3. 被験者の被ばく線量はSPECT より多い。", "4. 使用する放射性医薬品の半減期は短いものが多い。", "5. 減弱補正はCT画像で補正することで正確に行える。"],
-        answers: [2], multi: false,
-        explanation: "【誤り：3】PETの被ばく線量はSPECTと同等程度であり、「SPECTより極めて多い」わけではありません。\n※消滅放射線(511keV)の同時計数を用いてデータ収集を行います。"
-      },
-      {
-        id: "pet_2", slide: 1, category: "PET装置",
-        question: "2 PET で正しいのはどれか。2つ選べ。",
-        options: ["1. 陽電子の飛程が長いと空間分解能が改善する。", "2. BGOはLSOと比較してエネルギー分解能が高い。", "3. 2D収集は3D収集と比較して感度が高い。", "4. 投与量と真の同時計数は比例している。", "5. 計測する放射線のエネルギーは核種によらず一定である。"],
-        answers: [3, 4], multi: true,
-        explanation: "【正しい：4, 5】\n・消滅放射線のエネルギーは核種によらず一定(511 keV)です。\n・投与量と真の同時計数は比例します（※高放射能下で数え落としがない場合）。\n・飛程が長いと空間分解能は低下します。\n・エネルギー分解能は LSO > BGO です。"
-      },
-      {
-        id: "pet_3", slide: 1, category: "PET装置",
-        question: "3 院内製造の 18F-FDG 合成に必要な装置・設備はどれか。2つ選べ。",
-        options: ["1. 注入装置", "2. ホットラボ", "3. 陽電子準備室", "4. 陽電子診療室", "5. 68Ge-68Ga ジェネレータ"],
-        answers: [1, 2], multi: true,
-        explanation: "【正しい：2, 3】院内での18F-FDG合成には「ホットラボ」および「陽電子準備室」が必要です。\n※陽電子診療室は投与・検査を行う場所です。"
-      },
-      {
-        id: "pet_4", slide: 1, category: "PET装置",
-        question: "4 PET 装置で誤っているのはどれか。",
-        options: ["1. 偶発同時計数は放射能の二乗に比例する。", "2. 偶発同時計数は遅延同時計数により推定できる。", "3. 偶発同時計数はタイムウィンドウ幅に依存する。", "4. 散乱同時計数は TDCS 法により補正される。", "5. 散乱同時計数はエネルギーウィンドウ幅に依存する。"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】散乱同時計数は DEW（ダブルエネルギーウィンドウ）法や SSS（Single Scatter Simulation）法などによって補正されます。"
-      },
-      {
-        id: "pet_5", slide: 1, category: "PET装置",
-        question: "5 PET の記述で誤っているのはどれか。",
-        options: ["1. 計数率が高くなるほど偶発同時計数の割合は高くなる。", "2. 散乱同時計数は、被写体が大きいと増加する。", "3. 円柱ファントムの画像は、散乱補正をしても均一にならない。", "4. 円柱ファントムの画像は、減弱補正をすると中心部が低くなる。", "5. 陽電子のエネルギーが低いと空間分解能は高い。"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】減弱補正を行うことで中心部の落ち込みが正しく修正され均一になります。減弱補正をしない（未補正）の場合に中心部が低くなります。"
-      },
-      {
-        id: "pet_6", slide: 1, category: "PET装置",
-        question: "6 Silicon photomultiplier (SiPM) PET 検出器で正しいのはどれか。",
-        options: ["1. 冷却が必要である。", "2. 磁場の影響を受ける。", "3. 光子数を求めることができない。", "4. 光電子増倍管より時間分解能が低い。", "5. 物理的サイズは光電子増倍管と同等である。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】SiPMは温度変化によるゲイン変動を防ぐために冷却（温度管理）が必要です。\n※半導体素子のため磁場に強く、PET/MRIへの応用に優れます。"
-      },
-      {
-        id: "pet_7", slide: 1, category: "PET装置",
-        question: "7 ガンマ線計測に使用されるシンチレータで誤っているのはどれか。",
-        options: ["1. LSOはGSOより発光量が大きい。", "2. NaI はBGOより減衰時間が短い。", "3. GSO は NaI より密度が大きい。", "4. BGOはLSOより実効原子番号が大きい。", "5. LSOはGSOよりエネルギー分解能に優れる。"],
-        answers: [4], multi: false,
-        explanation: "【誤り：5】エネルギー分解能順は NaI > GSO > LSO > BGO です。LSOがGSOより優れているわけではありません。"
-      },
-      {
-        id: "pet_8", slide: 1, category: "PET装置",
-        question: "8 PET 装置で誤っているのはどれか。",
-        options: ["1. 68Ge-68Ga は吸収補正用の外部線源として用いられる。", "2. 部分容積効果はシステムの分解能に依存する。", "3. 多数の結晶に複数の光電子増倍管を配列したブロック検出器を用いる。", "4. 同時計数には真の同時計数、偶発同時計数および散乱同時計数がある。", "5. 雑音等価計数率は放射能濃度に比例して大きくなる。"],
-        answers: [4], multi: false,
-        explanation: "【誤り：5】雑音等価計数率(NECR)は放射能濃度が高くなると偶発同時計数や不感時間損失の影響で増加が打ち消され、ピーク後減少します。"
-      },
-      {
-        id: "pet_9", slide: 1, category: "PET装置",
-        question: "9 SPECT 装置とPET装置とで共通するのはどれか。2つ選べ。",
-        options: ["1. 光電子増倍管", "2. シンチレータ", "3. ライトガイド", "4. 同時計数回路", "5. コリメータ"],
-        answers: [0, 1], multi: true,
-        explanation: "【正しい：1, 2】光電子増倍管(PMT)とシンチレータはどちらの装置でも共通して使用されます。コリメータはSPECT特有、同時計数回路はPET特有です。"
-      },
-      {
-        id: "pet_10", slide: 1, category: "PET装置",
-        question: "10 PET 装置の性能評価項目でないのはどれか。",
-        options: ["1. 感度", "2. 空間分解能", "3. 計数率特性", "4. エネルギー分解能", "5. 散乱フラクション"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】NEMA規格におけるPET装置の主な性能評価項目は「空間分解能」「感度」「計数率特性」「散乱フラクション」「画質」です。"
-      },
-      {
-        id: "pet_11", slide: 1, category: "PET装置",
-        question: "11 PETの安全管理で正しいのはどれか。",
-        options: ["1. 陽電子診療室は撮影操作をする場所である。", "2. 1室に複数の陽電子断層撮影装置を設置できる。", "3. PET 用放射性医薬品の投与は陽電子準備室で行う。", "4. 陽電子待機室の設置目的は被検者以外の被ばく防止である。", "5. 診療にあたる診療放射線技師は、所定の研修を修了しなければならない。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】陽電子待機室は投与後の患者からの第三者への不要な被ばくを防止するために設置されます。装置設置は原則1室1台です。"
-      },
-      {
-        id: "pet_12", slide: 1, category: "PET装置",
-        question: "12 PETの空間分解能で正しいのはどれか。2つ選べ。",
-        options: ["1. S/N比の値が小さいと高い。", "2. ガントリ径が大きいほど高い。", "3. 角度揺動が小さいほど高い。", "4. シンチレータが小さいほど高い。", "5. 視野中心より視野辺縁の方が高い。"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】\n・シンチレータ結晶のサイズが小さいほど高い分解能が得られます。\n・消滅放射線の非対向性（角度揺動：180°±0.25°）の影響が小さいほど向上します。"
-      },
-      {
-        id: "pet_13", slide: 1, category: "PET装置",
-        question: "13 SPECT と比較してPETに特有の補正はどれか。2つ選べ。",
-        options: ["1. 減弱補正", "2. 散乱補正", "3. 体動補正", "4. 弧補正", "5. 偶発同時計数補正"],
-        answers: [3, 4], multi: true,
-        explanation: "【正しい：4, 5】リング状検出器構造に起因する弧補正(Arc correction)および偶発同時計数補正(Accidental/Random coincidence)はPET特有です。"
-      },
-      {
-        id: "pet_14", slide: 1, category: "PET装置",
-        question: "14 PET で正しいのはどれか。",
-        options: ["1. 二対の検出器で同時計測する。", "2. CZT は間接変換方式の半導体 PET に用いる。", "3. 基本的には物理的なコリメータを必要としない。", "4. 直接変換方式の半導体 PETはシンチレータを必要とする。", "5. 偶発同時計数もデータ収集における信号にあたる。"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】PETは電子・陽電子消滅放射線の同時計数（電子コリメーション）を行うため、物理的コリメータを必要としません。"
-      },
-      {
-        id: "pet_15", slide: 1, category: "PET装置",
-        question: "15 以下の組み合わせで正しいのはどれか。2つ選べ。",
-        options: ["1. エミッションスキャン : 感度補正", "2. NECR (Noise Equivalent Count Rate):画像コントラスト", "3. 計数損失補正 : 核種固有の不感時間", "4. ストッピングパワー:画像再構成", "5. PET/MR 装置 : 融合画像"],
-        answers: [2, 4], multi: true,
-        explanation: "【正しい：3, 5】計数損失補正は高計数率時の不感時間（数え落とし）の補正。PET/MRは機能像と形態像の融合画像を提供します。"
-      },
-      {
-        id: "pet_16", slide: 1, category: "PET装置",
-        question: "16 PET検査の特徴で正しいのはどれか。",
-        options: ["1. PET 装置の校正用線源にはGa-67を使用する。", "2. 陽電子の検出はガンマカメラでは検査できない。", "3. 雑音等価計数率は真の同時計数が高いほど値は良くなる。", "4. 計測する放射線のエネルギーは核種によって異なる。", "5. 18F-FDG検査は検診目的で行うと保険が適応できない。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】がん検診・人間ドック等で無症状の被検者に行う18F-FDG PET検査は全額自己負担（保険適用外）となります。"
-      },
-      {
-        id: "pet_17", slide: 1, category: "PET装置",
-        question: "17 PET/CT で正しいのはどれか。",
-        options: ["1. 頭部では PET像とCT像との補正不足が生じる。", "2. 視野内の金属の影響は補正によって除去できる。", "3. CT値はPETの光子エネルギーに応じた減弱係数に変換される。", "4. CT撮影を自由呼吸下で行うとPET 画像との整合性が高くなる。", "5. 両腕を下げて収集するとトランケーションアーチファクトを低減できる。"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】CT値(Hounsfield Unit)をPETの511 keVにおけるガンマ線線減弱係数(μ)に変換して吸収補正を行っています。"
-      },
-      {
-        id: "pet_18", slide: 1, category: "PET装置",
-        question: "18 PET 装置の性能で誤っているのはどれか。",
-        options: ["1. リング数が多いと体軸方向の視野が広くなる。", "2. DOI (Depth of Interaction)は視野周辺の画像歪を防ぐ。", "3. 半導体検出器を使用すれば装置の小型化が可能である。", "4. 相対発光量は実効原子番号が大きいほど高い。", "5. 同時計数分解時間が短いほど計数率特性が良い。"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】シンチレータの相対発光量は結晶の物性（結晶構造・添加物等）に依存し、実効原子番号の大きさと直接比例するわけではありません。"
-      },
-      {
-        id: "pet_19", slide: 1, category: "PET装置",
-        question: "19 PET における time-of-flight (TOF) で正しいのはどれか。",
-        options: ["1. 空間分解能の向上に寄与する。", "2. BGO シンチレータが適している。", "3. 逐次近似再構成の収束が遅くなる。", "4. 消滅放射線の発生位置を特定の範囲に絞り込む。", "5. 実効感度の増幅効果は被写体が小さいほど大きい。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】TOF-PETは2つのガンマ線の到達時間差から消滅発生位置をLOR上の特定範囲に特定し、画質やS/N比を改善します。"
-      },
-      {
-        id: "pet_20", slide: 1, category: "PET装置",
-        question: "20 PET で正しいのはどれか。",
-        options: ["1. エミッションスキャンは放射性医薬品の投与前に行う。", "2. ノーマライズスキャンは減弱補正のためのデータ収集である。", "3. トランスミッションスキャンは各検出器の感度のばらつきを補正する。", "4. クロスキャリブレーションによって放射能濃度値から PET (cps/pixel) に変換する。", "5. SUVの算出にはPET装置とドーズキャリブレータとのクロスキャリブレーションが必要である。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】定量値(SUV)の算出には、PET装置の計数率(cps/pixel)とドーズキャリブレータの放射能(MBq)を校正するクロスキャリブレーション（CCF）が必須です。"
-      },
-
-      // === スライド2: 内分泌・腫瘍 (20問) ===
-      {
-        id: "endo_1", slide: 2, category: "内分泌・腫瘍",
-        question: "1 123I による甲状腺摂取率検査を行う場合のヨウ素含有食品の摂取制限期間はどれか。",
-        options: ["1. 6時間", "2. 24時間", "3. 3日", "4. 1〜2週間", "5. 1か月"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】ヨウ素（ヨード）制限は1〜2週間前からの実施が必要です（昆布・海藻類・ヨード系薬剤等の制限）。"
-      },
-      {
-        id: "endo_2", slide: 2, category: "内分泌・腫瘍",
-        question: "2 骨シンチグラフィで正しいのはどれか。",
-        options: ["1. 骨折では集積が低下する。", "2. 骨代謝亢進部位に集積する。", "3. 骨肉腫では集積が欠損する。", "4. 腸管に生理的集積を認める。", "5. 多発骨転移では bone scan index (BSI) が低下する。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】99mTc-MDP/HMDPは造骨活性（骨代謝亢進）部位のハイドロキシアパタイト表面に化学吸着します。"
-      },
-      {
-        id: "endo_3", slide: 2, category: "内分泌・腫瘍",
-        question: "3 副腎髄質シンチグラフィで正しいのはどれか。2つ選べ。",
-        options: ["1. Tc-99m MIBI を用いる。", "2. デキサメタゾン負荷が行われる。", "3. 正常像では心筋の描出が認められる。", "4. 放射性医薬品投与24時間後に撮影する。", "5. Cushing (クッシング)症候群の診断に用いられる。"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】123I-MIBGを用い、心筋などの交感神経叢や副腎髄質を描出します。投与24時間後に撮影を行います。"
-      },
-      {
-        id: "endo_4", slide: 2, category: "内分泌・腫瘍",
-        question: "4 ガリウムシンチグラフィで正しいのはどれか。",
-        options: ["1. 早期胃癌の診断に有用である。", "2. 正常でも大腸がしばしば描出される。", "3. 前処置としてカフェイン摂取制限を行う。", "4. 使用される放射性核種の半減期は約8日である。", "5. 初回の撮影は放射性医薬品投与約15分後に行う。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】67Ga-クエン酸は腸管から排泄されるため、正常例でも大腸が生理的に描出されます（物理的半減期は約78時間）。"
-      },
-      {
-        id: "endo_5", slide: 2, category: "内分泌・腫瘍",
-        question: "5 18F-FDG PET検査で正しいのはどれか。",
-        options: ["1. 管理区域退出直後に授乳させてよい。", "2. 検査説明は放射性医薬品投与前に行う。", "3. 放射性医薬品投与後には飲水を控えるように指導する。", "4. 遮へいには 0.25~0.35mm 鉛相当の防護衣が有効である。", "5. 妊娠を申告した診療放射線技師は実行線量5mSv/3月を限度に配置換えする。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】インフォームドコンセントおよび安静指示などの検査説明は必ず薬剤投与前に行います。"
-      },
-      {
-        id: "endo_6", slide: 2, category: "内分泌・腫瘍",
-        question: "6 ソマトスタチン受容体シンチグラフィで正しいのはどれか。2つ選べ。",
-        options: ["1. 標識核種は 123Iである。", "2. 撮影直前に排尿を行う。", "3. 神経内分泌腫瘍に集積する。", "4. 高分化腫瘍では低分化腫瘍より集積が低い。", "5. 消化管の生理的集積は後期像より早期像で頻度が高い。"],
-        answers: [1, 2], multi: true,
-        explanation: "【正しい：2, 3】111In-ペンテトレオチドを用い、神経内分泌腫瘍(NET)のソマトスタチン受容体に結合します。尿排泄のため直前排尿が必要です。"
-      },
-      {
-        id: "endo_7", slide: 2, category: "内分泌・腫瘍",
-        question: "7 健常者の18F-FDG PET で描出される頻度が低いのはどれか。",
-        options: ["1. 脳", "2. 肝臓", "3. 胆のう", "4. 腎臓", "5. 大腸"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】脳、心筋、腎・尿路、大腸などは高い生理的集積を示しますが、胆のうへの集積頻度は低いです。"
-      },
-      {
-        id: "endo_8", slide: 2, category: "内分泌・腫瘍",
-        question: "8 18F-FDG PETによる腫瘍検査で正しいのはどれか。",
-        options: ["1. 血流に比例した集積を示す。", "2. SUVの算出には身長の値が必要である。", "3. 放射性医薬品投与6時間後から撮影する。", "4. 放射性医薬品投与後の運動で骨格筋への集積が増加する。", "5. 血糖値が高い場合は放射性医薬品投与直前にインスリンを投与する。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】投与後の運動は骨格筋へのFDG取り込みを増加させ偽陽性や画質低下の原因となるため、投与後は安静とします。"
-      },
-      {
-        id: "endo_9", slide: 2, category: "内分泌・腫瘍",
-        question: "9 放射性医薬品の投与前に甲状腺ブロックが必要な検査はどれか。",
-        options: ["1. 肝胆道シンチグラフィ", "2. 甲状腺シンチグラフィ", "3. 唾液腺シンチグラフィ", "4. 副甲状腺シンチグラフィ", "5. 副腎皮質シンチグラフィ"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】131I-アドステロールを用いた副腎皮質シンチでは、脱ヨードされた遊離ヨウ素による甲状腺被ばくを防ぐためにルゴール液による甲状腺ブロックを行います。"
-      },
-      {
-        id: "endo_10", slide: 2, category: "内分泌・腫瘍",
-        question: "10 ガリウムシンチグラフィが有用な疾患はどれか。",
-        options: ["1. 胃癌", "2. 腎癌", "3. 子宮体癌", "4. 前立腺癌", "5. 悪性リンパ腫"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】67Ga-クエン酸は悪性リンパ腫、サルコイドーシス、炎症・感染症等で高い集積（SLIM）を示します。"
-      },
-      {
-        id: "endo_11", slide: 2, category: "内分泌・腫瘍",
-        question: "11 18F-FDG PETのSUV値で正しいのはどれか。",
-        options: ["1. 血糖値が高いと腫瘍で高くなる。", "2. 運動後に検査をすると筋肉で低くなる。", "3. 皮下への注射漏れがあると脳で高くなる。", "4. 投与から1時間経過すると腫瘍で一定となる。", "5. 18F-FDGが体外に排出されず体内に均等に分布すると1になる。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】SUV (Standardized Uptake Value) は組織放射能濃度を全身平均放射能濃度で割った値であり、全身均一分布時の値は1となります。"
-      },
-      {
-        id: "endo_12", slide: 2, category: "内分泌・腫瘍",
-        question: "12 甲状腺中毒症となっている時期に甲状腺の123I の集積がびまん性に増加するのはどれか。",
-        options: ["1. 亜急性甲状腺炎", "2. 無痛性甲状腺炎", "3. 外因性甲状腺中毒症", "4. Basedow 〈バセドウ〉 病", "5. Plummer 〈プランマー〉 病"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】Basedow病では甲状腺ホルモン合成が旺盛で、123Iの甲状腺摂取率がびまん性（全体的）に高値となります。"
-      },
-      {
-        id: "endo_13", slide: 2, category: "内分泌・腫瘍",
-        question: "13 甲状腺1-123摂取率計測で正しいのはどれか。",
-        options: ["1. 放射性医薬品を経口投与する。", "2. 検査前に無機ヨードを服用させる。", "3. Basedow 〈バセドウ〉病では摂取率が低下する。", "4. 甲状腺のカウントを全身のカウントで除して算出する。", "5. 1回目測定は放射性医薬品の投与後約10分で開始する。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】123I-NaIカプセルは経口投与（口から服用）して測定を行います。"
-      },
-      {
-        id: "endo_14", slide: 2, category: "内分泌・腫瘍",
-        question: "14 骨シンチグラフィで正しいのはどれか。",
-        options: ["1. 撮影前は飲水を制限する。", "2. 低エネルギー高分解能コリメータを用いる。", "3. 収集エネルギーウィンドウ幅を40%にする。", "4. 放射性医薬品投与30分後に撮影を開始する。", "5. 全身撮影でスキャンスピードを50cm/分にする。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】99mTc (140 keV) を用いるため、低エネルギー高分解能(LEHR)コリメータを使用します。"
-      },
-      {
-        id: "endo_15", slide: 2, category: "内分泌・腫瘍",
-        question: "15 右副腎腫瘍の患者に放射性医薬品を投与して得られた画像を示す。使用された放射性医薬品はどれか。",
-        options: ["1. F-18 FDG", "2. GA-67 クエン酸", "3. Tc-99m MIBI", "4. I-123 MIBG", "5. I-131 アドステロール"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】副腎髄質腫瘍（褐色細胞腫など）の診断には 123I-MIBG を使用します。"
-      },
-      {
-        id: "endo_16", slide: 2, category: "内分泌・腫瘍",
-        question: "16 腫瘍部が陰性像になる組合せで正しいのはどれか。",
-        options: ["1. 18F-FDG : 肺癌", "2. 67Ga クエン酸ガリウム : 悪性リンパ腫", "3. 99mTc-フチン酸 : 転移性肝腫瘍", "4. 131I-MIBG : 褐色細胞腫", "5. 201Tl 塩化タリウム : 副甲状腺腺腫"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】99mTc-フチン酸は正常肝のクッパー細胞に取り込まれます。転移性肝腫瘍部にはクッパー細胞がないため集積欠損（陰性像）を呈します。"
-      },
-      {
-        id: "endo_17", slide: 2, category: "内分泌・腫瘍",
-        question: "17 悪性リンパ腫の症例で行われた 18F-FDG 腫瘍PETのMIP 正面像を示す。病変が認められるのはどれか。",
-        options: ["1. 口蓋扁桃", "2. 左腋窩リンパ節", "3. 縦隔リンパ節", "4. 脾臓", "5. 左鼠径リンパ節"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】画像上で左腋窩部に病的な高集積（左腋窩リンパ節病変）が認められます。"
-      },
-      {
-        id: "endo_18", slide: 2, category: "内分泌・腫瘍",
-        question: "18 全身のびまん性骨転移と関連する骨シンチグラフィの所見はどれか。2つ選べ。",
-        options: ["1. 心臓の集積が高い。", "2. 肺野の集積が高い。", "3. 脊椎の集積が低い。", "4. 腎臓の集積が低い。", "5. 四肢骨末端の集積が低い。"],
-        answers: [3, 4], multi: true,
-        explanation: "【正しい：4, 5】びまん性多発骨転移（Super bone）では骨全体に極めて強く集積するため、相対的に「腎臓の集積が低い（描出不良）」「四肢末端骨の集積が目立つ/低い」などのアンバランスな特徴を呈します。"
-      },
-      {
-        id: "endo_19", slide: 2, category: "内分泌・腫瘍",
-        question: "19 副甲状腺シンチグラフィで正しいのはどれか。2つ選べ。",
-        options: ["1. 側面像を用いて診断する。", "2. 201Tl-塩化タリウムを用いる。", "3. 副甲状腺腺腫は欠損像を呈する。", "4. 異所性副甲状腺の検出に優れる。", "5. サブトラクション法では99mTc-DTPA を用いる。"],
-        answers: [1, 3], multi: true,
-        explanation: "【正しい：2, 4】201TlCl や 99mTc-MIBI を用いて副甲状腺腺腫（陽性像）や異所性副甲状腺の描出を行います。"
-      },
-      {
-        id: "endo_20", slide: 2, category: "内分泌・腫瘍",
-        question: "20 腫瘍シンチグラフィについて誤っているのはどれか。",
-        options: ["1. Tl-201 (TlCl)は、悪性病巣ほど腫瘍組織内に留まる。", "2. Tc-99m MDPは、溶骨型骨転移の腫瘍において強い集積を示す。", "3. F-18FDGは、ブドウ糖類似物質で糖代謝の過程で腫瘍に取り込まれる。", "4. センチネルリンパ節を描出するには放射性コロイド製剤を用いる。", "5. Tc-99m MIBI は副甲状腺腺腫の検出において、有用な方法である。"],
-        answers: [1], multi: false,
-        explanation: "【誤り：2】Tc-99m MDPは「造骨型」骨転移で強い集積を示します。溶骨型骨転移では造骨反応が乏しいため集積は低くなります。"
-      },
-
-      // === スライド3: 画像処理 (20問) ===
-      {
-        id: "img_1", slide: 3, category: "画像処理",
-        question: "1 核医学画像の画質改善を目的とした処理はどれか。",
-        options: ["1. 統計解析", "2. 動態解析", "3. カラー表示", "4. フュージョン処理", "5. バックグラウンド処理"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】バックグラウンド減算処理（散乱線補正や背景ノイズの減算）は画像のSN比やコントラストなどの画質改善を目的とします。"
-      },
-      {
-        id: "img_2", slide: 3, category: "画像処理",
-        question: "2 放射性薬剤を用いた動態機能検査の解析法に関係ないのはどれか。",
-        options: ["1. 洗い出し法", "2. 放射化分析", "3. 平均通過時間", "4. クリアランス法", "5. コンパートメント"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】放射化分析は試料に中性子等を照射して生じる放射能を測定する元素分析法であり、生体内動態機能解析とは関係ありません。"
-      },
-      {
-        id: "img_3", slide: 3, category: "画像処理",
-        question: "3 核医学画像に対するフィルタ処理について正しいのはどれか。2つ選べ。",
-        options: ["1. Gaussian (ガウシアン) フィルタにより画像の平滑化が行える。", "2. Butterworth (バターワース) フィルタはハイパスフィルタの一種である。", "3. ramp (ランプ) フィルタにより逆投影法で生じるボケが除去される。", "4. Chesler (チェスラー)フィルタは原画像との最小二乗誤差を最小にする。", "5. Wiener (ウィナー)フィルタのパラメータには繰り返し数とサブセット数がある。"],
-        answers: [0, 2], multi: true,
-        explanation: "【正しい：1, 3】ガウシアンフィルタは平滑化（ノイズ低減）、rampフィルタはFBPにおける逆投影ボケを除去する高域強調フィルタです。"
-      },
-      {
-        id: "img_4", slide: 3, category: "画像処理",
-        question: "4 RIデジタル画像のデータ収集において、各ピクセルに最大2,000カウントが記憶可能とするには、最小何ビットのメモリを装備すればよいか。",
-        options: ["1. 8", "2. 9", "3. 10", "4. 11", "5. 12"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】2^10 = 1024（不足）、2^11 = 2048（2000カウント以上を記憶可能）となるため、最小11ビットが必要です。"
-      },
-      {
-        id: "img_5", slide: 3, category: "画像処理",
-        question: "5 SPECTの画像処理で正しい組合せはどれか。",
-        options: ["1. 高周波画像のノイズ除去 —— 高域通過形フィルタ", "2. 低周波画像のノイズ除去 —— ハニング・フィルタ", "3. 投影画像のノイズ除去 —— ラプラシアン・フィルタ", "4. 画像再構成用フィルタ —— シェップアンドローガン・フィルタ", "5. 使用した画像の輪郭抽出 —— メッツ・フィルタ"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】Shepp-Logan（シェップアンドローガン）フィルタはFBP法で用いられる画像再構成用フィルタです。"
-      },
-      {
-        id: "img_6", slide: 3, category: "画像処理",
-        question: "6 FBP (filtered back-projection) 法で誤っているのはどれか。",
-        options: ["1. 解析的方法であるので計算時間が早い。", "2. 雑音特性に劣る。", "3. 理論上、負値が発生する。", "4. 重畳積分でも理論上の結果は同じである。", "5. アーチファクトの発生が比較的少ない。"],
-        answers: [4], multi: false,
-        explanation: "【誤り：5】FBP法は高カウント部からのストリーク（放射状）アーチファクトが発生しやすい特徴があります。"
-      },
-      {
-        id: "img_7", slide: 3, category: "画像処理",
-        question: "7 OS-EMによるSPECT 再構成で誤っているのはどれか。",
-        options: ["1. 画素値の総和が保存される。", "2. 適切な初期値を必要とする。", "3. 線状アーチファクトが少ない。", "4. 近似回数が多いほど雑能が低減する。", "5. サブセット数を増やすと計算時間を短縮できる。"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】逐次近似回数（イタレーション数）を増やしすぎると、画像ノイズ（高周波雑音）が増大します。"
-      },
-      {
-        id: "img_8", slide: 3, category: "画像処理",
-        question: "8 PET 画像処理で正しいのはどれか。",
-        options: ["1. 減弱補正にはX線CT像を用いる。", "2. PET 値から放射能濃度値への換算にはSUVを用いる。", "3. 画像再構成にはCCF (cross calibration factor)を用いる。", "4. 空間分解能補正には SSS (single scatter simulation)法を用いる。", "5. 散乱同時計数の除去にはPSF (point spread function)法を用いる。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】PET/CTではX線CT画像からガンマ線線減弱マップを作成し、減弱補正に使用します。"
-      },
-      {
-        id: "img_9", slide: 3, category: "画像処理",
-        question: "9 画像処理において、関連のない組み合わせはどれか。",
-        options: ["1. DOI(相互作用深度) : 画像歪み", "2. ARG (オートラジオグラフィ) 法 : 脳血流", "3. FDR (コリメータ開口) 法 : 分解能補正", "4. TAC(時間放射能曲線) 法 : ダイナミック収集", "5. ROI(関心領域)法 : エネルギーウィンドウ"],
-        answers: [4], multi: false,
-        explanation: "【関連なし：5】ROI（関心領域）法は特定領域のカウント計測やTAC作成に用いられ、エネルギーウィンドウ設定とは直接関係ありません。"
-      },
-      {
-        id: "img_10", slide: 3, category: "画像処理",
-        question: "10 SPECTの画像再構成法で正しいのはどれか。2つ選べ。",
-        options: ["1. ramp フィルタは特定の周波数を強調する。", "2. OS-EM法で最適な逐次近似回数は理論的に定められる。", "3. OS-EM法の Subset は投影データ数の公約数でなければならない。", "4. フィルタ補正逆投影法は中央断面定理(投影切断面定理)に基づいている。", "5. 重畳積分逆投影法は再構成処理時に各種の補正を行い定量性の向上が可能である。"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】\n・OS-EMのSubset数は投影データ数の公約数に設定します。\n・FBP（フィルタ補正逆投影法）は中央断面定理に基づきます。"
-      },
-      {
-        id: "img_11", slide: 3, category: "画像処理",
-        question: "11 有効視野51cmのガンマカメラで1.5倍拡大の撮影を行う場合、収集マトリクスを64×64としたときのナイキスト周波数 [cycles/cm]に最も近いのはどれか。",
-        options: ["1. 0.42", "2. 0.53", "3. 0.84", "4. 0.94", "5. 1.88"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】\nピクセルサイズ D = 51 ÷ 64 ÷ 1.5 = 0.531 cm/pixel\nナイキスト周波数 Fn = 1 / (2 × D) = 1 / (2 × 0.531) ≒ 0.94 cycles/cm"
-      },
-      {
-        id: "img_12", slide: 3, category: "画像処理",
-        question: "12 核医学画像処理で正しいのはどれか。2つ選べ。",
-        options: ["1. スムージングで空間分解能は向上する。", "2. サブトラクションは2画像間の乗算である。", "3. 画像フィルタの使用によって画素値は変化する。", "4. グレースケール表示をカラー表示に変えると画素値が変化する。", "5. バックグラウンド関心領域の形状と部位によって分腎機能測定値は変化する。"],
-        answers: [2, 4], multi: true,
-        explanation: "【正しい：3, 5】\n・フィルタ処理により画素の数値計算が行われ画素値は変化します。\n・背景(BG) ROIの設定部位や形状によりバックグラウンド減算値が変わるため、分腎機能測定値も変化します。"
-      },
-      {
-        id: "img_13", slide: 3, category: "画像処理",
-        question: "13 空間分解能補正を組み込んだPET 画像再構成法で集積部の辺縁を縁取ったような高集積を生じるアーチファクトはどれか。",
-        options: ["1. アップワードクリープ", "2. ギブスアーチファクト", "3. スターアーチファクト", "4. ストリークアーチファクト", "5. トランケーションアーチファクト"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】PSF（空間分解能補正）を組み込んだ再構成で高コントラスト境界部にリンギング状の高集積を生じる現象を「ギブス（Gibbs）アーチファクト」と呼びます。"
-      },
-      {
-        id: "img_14", slide: 3, category: "画像処理",
-        question: "14 SPECT の画像処理に関する組合せで正しいのはどれか。",
-        options: ["1. ラドン変換: 空間分解能補正", "2. Ramachandran フィルタ: 散乱線補正", "3. Chang (チャン)法:雑音除去", "4. Chesler (チェスラー) フィルタ: 画像再構成", "5. Butterworth (バターワース) フィルタ: 鮮鋭化処理"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】CheslerフィルタはFBP法や前処理・平滑化で用いられる再構成用/平滑化フィルタです。（Chang法は減弱補正）"
-      },
-      {
-        id: "img_15", slide: 3, category: "画像処理",
-        question: "15 画像処理で正しいのはどれか。",
-        options: ["1. PET の再構成にはフーリエリビニングを使う方法がある。", "2. 分解能補正として外部線源を用いたTCT法がある。", "3. 画像に含まれる最低周波数をナイキスト周波数という。", "4. マトリックスサイズが小さいと統計ノイズの影響が強くなる。", "5. Butterworth フィルタのカットオフ周波数を大きくすると空間分解能が低下する。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】3D-PET収集データを2Dデータに変換して再構成を高速化する手法としてフーリエリビニング(FORE法)があります。"
-      },
-      {
-        id: "img_16", slide: 3, category: "画像処理",
-        question: "16 収集マトリックスが64×64, 1.5倍拡大で撮影したとき、ナイキスト周波数 1.6 cycle/cmであった。このガンマカメラの視野は何cmか。",
-        options: ["1. 20", "2. 30", "3. 32", "4. 50", "5. 64"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】\nピクセルサイズ D = 1 / (2 × 1.6) = 0.3125 cm/pixel\n拡大率なしピクセル = 0.3125 × 1.5 = 0.46875 cm\n視野 = 0.46875 × 64 = 30 cm"
-      },
-      {
-        id: "img_17", slide: 3, category: "画像処理",
-        question: "17 核医学の画像処理について正しいのはどれか。2つ選べ。",
-        options: ["1. 逐次近似再構成では線状の虚像が発生する。", "2. ML-EM法とOS-EM法は、基本的な再構成原理が違う。", "3. 空間分解能補正は2つのサブウィンドを用いて計算する。", "4. 動態機能解析には、コンパートメントモデルを用いた解析法が使われる。", "5. 脳血流の定量方法にパトラックプロット法がある。"],
-        answers: [3, 4], multi: true,
-        explanation: "【正しい：4, 5】コンパートメントモデルによる解析や、脳血流・腎機能等の定量解析におけるパトラックプロット(Patlak plot)法は標準的に用いられます。"
-      },
-      {
-        id: "img_18", slide: 3, category: "画像処理",
-        question: "18 TEW 法で正しいのはどれか。2つ選べ。",
-        options: ["1. 体内の吸収を補正する。", "2. ピクセルごとに補正する。", "3. 再構成した画像を補正する。", "4. 補正後にカウントが増加する。", "5. クロストーク補正に有用である。"],
-        answers: [1, 4], multi: true,
-        explanation: "【正しい：2, 5】TEW(Triple Energy Window)法はピクセル単位で散乱線を減算推定し、2核種同時収集時のクロストーク補正にも非常に有効です。"
-      },
-      {
-        id: "img_19", slide: 3, category: "画像処理",
-        question: "19 SPECT 画像の減弱補正で正しいのはどれか。2つ選べ。",
-        options: ["1. 体内から放出される線は、吸収で約10%減少する。", "2. 正確に補正する方法としてChang 法がある。", "3. Sorenson 法は、投影データを用いて補正する方法である。", "4. Chang 法や Sorenson 法は、不均一吸収体を仮定している。", "5. X線CT 法はCT値を減弱係数に変換してマップを作成している。"],
-        answers: [2, 4], multi: true,
-        explanation: "【正しい：3, 5】Sorenson法は投影データ段階で補正を行い、X線CT減弱補正はCT値(HU)をガンマ線の減弱係数(μ)に変換してμマップを作成します。"
-      },
-      {
-        id: "img_20", slide: 3, category: "画像処理",
-        question: "20 以下の記述で誤っているのはどれか。",
-        options: ["1. ガンマ線の発生はポアソン分布に従う。", "2. SPECTの投影データは積分値である。", "3. ML-EM におけるサブセットは1だけである。", "4. OS-EMでは陰性像の検出に優れる。", "5. ピクセルサイズは総合分解能の1/2以下に設定する。"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】OS-EM法などの逐次近似法は非負条件等によりCold spot（陰性像）の描出性・コントラストがFBP法に比べやや劣る傾向があります。"
-      },
-
-      // === スライド4: 呼吸器・その他 (20問) ===
-      {
-        id: "resp_1", slide: 4, category: "呼吸器・その他",
-        question: "1 肺血流シンチグラフィで正しいのはどれか。",
-        options: ["1. Tc-99m PYP を用いる。", "2. 気管支動脈血流を評価できる。", "3. 右左シャントのある患者には禁忌である。", "4. 放射性医薬品投与時に患者は息止めが必要である。", "5. 放射性医薬品投与時の体位によって集積の分布が異なる。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】99mTc-MAA投与時の体位（背臥位、立位等）により重力の影響で肺血流分布が変わるため、通常は背臥位で静注します。"
-      },
-      {
-        id: "resp_2", slide: 4, category: "呼吸器・その他",
-        question: "2 シンチグラフィと負荷検査薬品の組合せで正しいのはどれか。",
-        options: ["1. 肺血流シンチグラフィ —— アデノシン", "2. 唾液腺シンチグラフィ —— クエン酸", "3. 腎動態シンチグラフィ —— デキサメサゾン", "4. 肝形態シンチグラフィ —— フロセミド", "5. 腎静態シンチグラフィ —— カプトプリル"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】唾液腺シンチグラフィでは、放射能分泌機能を評価するためにクエン酸（レモン汁等）による酸刺激負荷を行います。"
-      },
-      {
-        id: "resp_3", slide: 4, category: "呼吸器・その他",
-        question: "3 唾液腺シンチグラフィで正しいのはどれか。",
-        options: ["1. Tc-99m O4- を用いる。", "2. 耳下腺癌が陽性描画される。", "3. アデノシン負荷が行われる。", "4. 中エネルギーコリメータを使用する。", "5. 放射性医薬品投与6時間後に撮影する。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】99mTcO4-（過テクネチウム酸ナトリウム）は唾液腺、甲状腺、胃粘膜等に集積するため唾液腺機能評価に用います。"
-      },
-      {
-        id: "resp_4", slide: 4, category: "呼吸器・その他",
-        question: "4 腎臓の核医学検査で正しいのはどれか。",
-        options: ["1. Tc-99m DMSAを用いる検査では利尿剤による負荷をかける。", "2. Tc-99m DTPAを用いる検査では腎血漿流量を算出する。", "3. Tc-99m DTPA を用いる検査では前処置として食事制限を行う。", "4. Tc-99m MAG3 を用いる検査では前処置として水分摂取制限を行う。", "5. Tc-99m MAG3 を用いる検査では排泄の指標としてTmax を算出する。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】99mTc-MAG3等によるレノグラム解析では、最高集積時間(Tmax)や半減時間(T1/2)を排泄指標として算出します。"
-      },
-      {
-        id: "resp_5", slide: 4, category: "呼吸器・その他",
-        question: "5 検査と放射性医薬品の組合せで誤っているのはどれか。",
-        options: ["1. 肝シンチグラフィ : Tc-99m スズコロイド", "2. 肝受容体シンチグラフィ : Tc-99m GSA", "3. 肝・胆道シンチグラフィ : Tc-99m PMT", "4. 唾液腺シンチグラフィ : Tc-99m HSA", "5. 消化管出血シンチグラフィ : Tc-99m RBC"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】唾液腺シンチグラフィには 99mTcO4-（パーテクネテート）が用いられます。99mTc-HSAは心プール・蛋白漏出用です。"
-      },
-      {
-        id: "resp_6", slide: 4, category: "呼吸器・その他",
-        question: "6 呼吸器核医学検査で正しいのはどれか。2つ選べ。",
-        options: ["1. 99mTc-MAA は気管支の通過性を評価できる。", "2. テクネガスは肺換気分布のSPECT 像が得られる。", "3. 肺換気シンチグラフィは仰臥位で投与する。", "4. 肺吸入シンチグラフィはネブライザーを用いて霧状にして投与する。", "5. 肺炎では 81mKr と 99mTc-MAA の集積ミスマッチを起こす。"],
-        answers: [1, 3], multi: true,
-        explanation: "【正しい：2, 4】\n・テクネガス(Technegas)は超微粒子炭素エアロゾルで安定した換気分布SPECT像が得られます。\n・吸入シンチではネブライザーで薬剤を霧化して吸入させます。"
-      },
-      {
-        id: "resp_7", slide: 4, category: "呼吸器・その他",
-        question: "7 腎静態シンチグラフィで正しいのはどれか。",
-        options: ["1. 投与直後に撮影を行う。", "2. Tc-99m DMSA を使用する。", "3. 中エネルギーコリメータを使用する。", "4. カプトプリルを用いた負荷試験が行われる。", "5. 投与した薬剤は糸球体から特異的に排泄される。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】腎静態シンチグラフィには 99mTc-DMSA を使用し、投与2〜3時間後に腎皮質への集積（瘢痕や腎盂腎炎）を評価します。"
-      },
-      {
-        id: "resp_8", slide: 4, category: "呼吸器・その他",
-        question: "8 99mTc-GSA 肝シンチグラフィで誤っているのはどれか。",
-        options: ["1. 検査前は絶食とする。", "2. 転移性肝腫瘍は欠損像を呈する。", "3. 肝硬変では骨髄集積が上昇する。", "4. 経時的に心プール放射能は減少する。", "5. アシアロ糖タンパクの受容能を反映する。"],
-        answers: [2], multi: false,
-        explanation: "【誤り：3】99mTc-GSAは肝細胞のアシアロ糖蛋白受容体に特異的に結合する受容体製剤です。コロイド製剤（スズコロイド等）と異なり、肝硬変で骨髄集積の上昇は見られません。"
-      },
-      {
-        id: "resp_9", slide: 4, category: "呼吸器・その他",
-        question: "9 肝胆道シンチグラフィで正しいのはどれか。",
-        options: ["1. Tc-99m GSA を使用する。", "2. 投与後15分以内で撮影が完了する。", "3. 心臓と肝臓のカウント比を計測する。", "4. 乳児肝炎と胆道閉鎖症の鑑別に使用する。", "5. 酸刺激に対する放射性医薬品の排泄を評価する。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】99mTc-PMT等による肝胆道シンチグラフィは、乳児黄疸における「乳児肝炎」と「胆道閉鎖症（腸管への排泄なし）」の鑑別に極めて重要です。"
-      },
-      {
-        id: "resp_10", slide: 4, category: "呼吸器・その他",
-        question: "10 腎臓の核医学検査で正しいのはどれか。",
-        options: ["1. 腎動態シンチグラフィでは側面像で解析する。", "2. Tc-99m MAG3 シンチグラフィでは糸球体ろ過率を算出できる。", "3. Tc-99m DMSA シンチグラフィは腎瘢痕の評価に有用である。", "4. 腎動態シンチグラフィの検査前に患者の水分摂取を制限する。", "5. Tc-99m DMSA シンチグラフィは腎機能が低下している患者には禁忌である。"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】99mTc-DMSA静態シンチは腎皮質に固定されるため、腎盂腎炎後の腎瘢痕(renal scar)の検出・評価に優れます。"
-      },
-      {
-        id: "resp_11", slide: 4, category: "呼吸器・その他",
-        question: "11 レノグラム曲線の典型パターンで、ピーク後に緩やかに減少する曲線（イ）が示す相はどれか。",
-        options: ["1. パターンは閉塞型である。", "2. アは機能相を示す。", "3. イは排泄相を示す。", "4. 健常例の Tmaxは20~25分である。", "5. 健常例の T1/2 は60~70分である。"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】レノグラム曲線は「血管相（早期立ち上がり）」「機能相（第2相・ピークまで）」「排泄相（第3相・イの下降部）」で構成されます。"
-      },
-      {
-        id: "resp_12", slide: 4, category: "呼吸器・その他",
-        question: "12 センチネルリンパ節シンチグラフィの適応となるのはどれか。",
-        options: ["1. 乳癌", "2. 白血病", "3. 慢性腎炎", "4. 転移性肝癌", "5. 再生不良性貧血"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】センチネルリンパ節（見張りリンパ節）シンチグラフィは、乳癌や悪性黒色腫(メラノーマ)のリンパ節転移の有無を診断するために広く行われます。"
-      },
-      {
-        id: "resp_13", slide: 4, category: "呼吸器・その他",
-        question: "13 消化管の核医学検査について正しいのはどれか。",
-        options: ["1. 消化管出血シンチグラフィは Tc-99m 赤血球標識が用いられる。", "2. 消化管出血シンチグラフィの検出感度は血管造影と同程度である。", "3. 蛋白漏出シンチグラフィは投与後3時間までの撮影で終了できる。", "4. 蛋白漏出シンチグラフィではTc-99m アルブミン製剤を経口投与する。", "5. 異所性胃粘膜シンチグラフィで陰性であれば Meckel (メッケル)憩室は否定できる。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】99mTc標識赤血球(RBC)や99mTc-HSAを用い、微小な出血部位を感度よく描出します（血管造影より高感度）。"
-      },
-      {
-        id: "resp_14", slide: 4, category: "呼吸器・その他",
-        question: "14 放射性医薬品を投与し、1時間後に撮影された腹部前面像で胃粘膜および膀胱に描出を認めた。用いられた薬剤はどれか。",
-        options: ["1. 18F-FDG", "2. 99mTcO4-", "3. 99mTc-PMT", "4. 99mTc-MAG3", "5. 99mTc-HSA-D"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】99mTcO4-（パーテクネテート）は胃粘膜（異所性胃粘膜含む）に集積・分泌され、尿中（膀胱）へ排泄されます。"
-      },
-      {
-        id: "resp_15", slide: 4, category: "呼吸器・その他",
-        question: "15 肝受容体シンチグラフィの血中滞在率指標を示す式はどれか。ただし心臓3分/15分カウントをH3, H15、肝臓15分をL15とする。",
-        options: ["1. H3 / H15", "2. H15 / H3", "3. H3 / (H3 + H15)", "4. H15 / (H15 + L15)", "5. L15 / (H15 + L15)"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】99mTc-GSA肝受容体シンチにおける血中滞在率指標(HH15)は、心臓の15分カウントと3分カウントの比「H15 / H3」で定義されます。"
-      },
-      {
-        id: "resp_16", slide: 4, category: "呼吸器・その他",
-        question: "16 唾液腺シンチグラフィで正しいのはどれか。2つ選べ。",
-        options: ["1. 機能検査では酸による刺激を行う。", "2. 腫瘍の検査では酸による刺激を行わない。", "3. Warthin (ワルチン) 腫瘍の診断に有用である。", "4. 顎下腺癌の転移リンパ節は99mTcO4-の高集積を呈する。", "5. 耳下腺で99mTcO4-の高集積を呈した場合は粘表皮癌を疑う。"],
-        answers: [0, 2], multi: true,
-        explanation: "【正しい：1, 3】クエン酸等の酸刺激により分泌機能を評価します。またWarthin腫瘍は99mTcO4-の取り込みと蓄積が強く陽性像を呈します。"
-      },
-      {
-        id: "resp_17", slide: 4, category: "呼吸器・その他",
-        question: "17 レノグラム検査で行われる解析で正しいのはどれか。",
-        options: ["1. 腎臓からの排泄が速いほど T1/2 は高値になる。", "2. 分腎機能の算出では両側腎のデータを用いる。", "3. プラナー像の解析では両側の側面像を用いる。", "4. アデノシン負荷を併用する解析は水腎症の診断に有用である。", "5. アセタゾラミド負荷を併用する解析は腎血管性高血圧の診断に有用である。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】左右の分腎機能(Split renal function)の算出には、両側の腎ROIの集積カウント（機能相）を比較して行います。"
-      },
-      {
-        id: "resp_18", slide: 4, category: "呼吸器・その他",
-        question: "18 正しいのはどれか。",
-        options: ["1. 99mTc スズコロイド静注後に脾臓が描出される。", "2. 消化管出血シンチグラフィには 111In 標識血小板を用いる。", "3. メッケル憩室シンチグラフィでは99mTcO4-を経口投与する。", "4. 99mTc-GSAは99mTc-PMTよりも速やかに肝から洗い出される。", "5. 唾液腺シンチグラフィではビタミンC負荷後に放射性医薬品を投与する。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】99mTc-スズコロイドは網内系細胞（肝臓クッパー細胞および脾臓マクロファージ）に貪食され、脾臓も描出されます。"
-      },
-      {
-        id: "resp_19", slide: 4, category: "呼吸器・その他",
-        question: "19 放射性医薬品を投与後、経時的に撮影された腹部前面像（胆のう・腸管へ排泄）で使用された放射性医薬品はどれか。",
-        options: ["1. Tc-99m スズコロイド", "2. Tc-99m フチン酸", "3. Tc-99m GSA", "4. Tc-99m PMT", "5. Tc-99m tetrofosmin"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】99mTc-PMTは肝細胞に取り込まれた後、胆汁中へ分泌され胆のうおよび小腸へと排泄されます（肝胆道シンチ）。"
-      },
-      {
-        id: "resp_20", slide: 4, category: "呼吸器・その他",
-        question: "20 肺血流シンチグラフィについて正しいのはどれか。2つ選べ。",
-        options: ["1. 一般的に背臥位で医薬品を投与する。", "2. 99mTc- MAA の粒子径は肺毛細血管径よりも小さい。", "3. 肺血流量に反比例して99mTc-MAA が分布する。", "4. 99mTc-MAA 粒子は血液混和すると凝集沈殿し、アーチファクトの原因となる。", "5. 右ー左シャントではSPECTが有効である。"],
-        answers: [0, 3], multi: true,
-        explanation: "【正しい：1, 4】\n・重力による血流偏在を防ぐため背臥位で投与します。\n・注射筒内で血液と過度に混和・放置するとMAA粒子が凝集塊を作り、大ホットスポットの虚像を生じます。"
-      },
-
-      // === スライド5: 第78回 国試問題 (20問) ===
-      {
-        id: "kokushi_1", slide: 5, category: "第78回 国試問題",
-        question: "1 標識化合物の分解を防ぐ保存法で正しいのはどれか。2つ選べ。",
-        options: ["1. 常温で保存する。", "2. 窒素ガスを充填する。", "3. 比放射能を高くする。", "4. 放射能濃度を高くする。", "5. ラジカルスカベンジャを添加する。"],
-        answers: [1, 4], multi: true,
-        explanation: "【正しい：2, 5】酸化分解を防ぐ窒素ガス充填や、水線分解で生じるフリーラジカルを捕捉するラジカルスカベンジャー（エタノール等）の添加が有効です。"
-      },
-      {
-        id: "kokushi_2", slide: 5, category: "第78回 国試問題",
-        question: "2 生物学的半減期をTb、物理的半減期をTpとすると有効半減期を表すのはどれか。",
-        options: ["1. Tb + Tp", "2. Tb - Tp", "3. 1/Tb + 1/Tp", "4. (Tb + Tp)/2", "5. Tb * Tp / (Tb + Tp)"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】1/T = 1/Tb + 1/Tp より、T = (Tb × Tp) / (Tb + Tp) となります。"
-      },
-      {
-        id: "kokushi_3", slide: 5, category: "第78回 国試問題",
-        question: "3 TEW 法で推定される散乱線成分を表す式はどれか。メイン幅W1、サブ幅W2/W3、カウントClow/Chighとする。",
-        options: [
-          "1. (Clow + Chigh) * (W1 / 2)",
-          "2. (Clow + Chigh) * W1 / (W2 + W3)",
-          "3. (Clow/W2 + Chigh/W3) * (W1 / 2)",
-          "4. (Clow/W2 + Chigh/W3) * W1",
-          "5. (W2/Clow + W3/Chigh) * (W1 / 2)"
-        ],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】メインウィンドウ幅W1における散乱線推定面積 = 1/2 × (Clow/W2 + Chigh/W3) × W1 となります。"
-      },
-      {
-        id: "kokushi_4", slide: 5, category: "第78回 国試問題",
-        question: "4 LSO シンチレータの特徴で正しいのはどれか。",
-        options: ["1. BGOに比べ相対発光量が大きい。", "2. BGOに比べ発光減衰時間が長い。", "3. NaI (Tl) に比べ密度が低い。", "4. NaI (Tl) に比べ相対発光量が大きい。", "5. NaI (Tl)に比べエネルギー分解能が高い。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】LSOはBGOと比較して高密度かつ減衰時間が短く、発光量も大きい特徴を持ちます。"
-      },
-      {
-        id: "kokushi_5", slide: 5, category: "第78回 国試問題",
-        question: "5 18F-FDG PET/CTで得られたPET像で横隔膜付近の集積にズレを生じた。原因として最も考えられるのはどれか。",
-        options: ["1. 部分容積効果", "2. 体動による散乱補正エラー", "3. 呼吸位相の違いによる減弱補正エラー", "4. 体内の高吸収物質による減弱補正エラー", "5. トランケーションアーチファクト"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】CT撮影時の息止め位相と、PET撮影時（自由呼吸下）の呼吸運動の不一致により、横隔膜・肝ドーム部等で吸収補正ズレが発生します。"
-      },
-      {
-        id: "kokushi_6", slide: 5, category: "第78回 国試問題",
-        question: "6 PET 装置の性能評価 (NEMA NU2-2018) とその関連項目の組合せで誤っているのはどれか。",
-        options: ["1. 画質: NEMA IEC 胴体ファントム", "2. 感度: アルミニウム管", "3. 空間分解能: 22Na点線源", "4. 計数率特性: 散乱ファントム", "5. 散乱フラクション: 18F 点線源"],
-        answers: [4], multi: false,
-        explanation: "【誤り：5】散乱フラクションの測定にはポリエチレン製の「散乱ファントム」と線状線源を用います。"
-      },
-      {
-        id: "kokushi_7", slide: 5, category: "第78回 国試問題",
-        question: "7 放射性医薬品投与時に30秒以上かけてゆっくり静注する必要があるのはどれか。",
-        options: ["1. 99mTc-ECD", "2. 99mTc-MIBI", "3. 123I-MIBG", "4. 131I-アドステロール", "5. 201TlCl"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】131I-アドステロールは製剤中のアルコール濃度等の影響や急速投与時の副作用を回避するため、緩徐に静注します。"
-      },
-      {
-        id: "kokushi_8", slide: 5, category: "第78回 国試問題",
-        question: "8 Na 123I による 24時間後の甲状腺摂取率で正常範囲内はどれか。",
-        options: ["1. 0.5%", "2. 3%", "3. 30%", "4. 60%", "5. 80%"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】24時間後の正常甲状腺123I摂取率は 10〜40% の範囲です。"
-      },
-      {
-        id: "kokushi_9", slide: 5, category: "第78回 国試問題",
-        question: "9 副腎皮質シンチグラフィで正しいのはどれか。",
-        options: ["1. 投与翌日に撮影する。", "2. 123I-MIBGが用いられる。", "3. 褐色細胞腫の診断で用いられる。", "4. デキサメタゾンによって正常副腎への集積が抑制される。", "5. 原発性アルドステロン症では片側のみに集積を認めることが多い。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】デキサメタゾン抑制試験（デキサメタゾン投与）を行うことで正常副腎皮質への集積を抑制し、自律性病変（アルドステロン症等）の検出能を向上させます。"
-      },
-      {
-        id: "kokushi_10", slide: 5, category: "第78回 国試問題",
-        question: "10 骨シンチグラフィで集積欠損像となるのはどれか。2つ選べ。",
-        options: ["1. 授乳期乳房", "2. 尿漏れ部位", "3. ペースメーカ", "4. 硫酸バリウム", "5. 放射性医薬品の投与部位の漏れ"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】ペースメーカーの金属や、消化管内の硫酸バリウムはガンマ線を遮蔽・吸収するため、偽の集積欠損像（陰性アーチファクト）を呈します。"
-      },
-      {
-        id: "kokushi_11", slide: 5, category: "第78回 国試問題",
-        question: "11 放射化学分離で正しいのはどれか。",
-        options: ["1. 抽出法は溶解度積を利用した分離法である。", "2. 担体は対象とする放射性核種の同位体に限られる。", "3. 担能を加えることでラジオコロイドの生成は防げない。", "4. 無担体の放射性核種の比放射能はその核種によって決まる。", "5. 目的の放射性核種の沈殿を防ぐためにスカベンジャを加える。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】無担体(Carrier-free)の放射性核種の理論的比放射能は、その核種の物理的半減期と原子量のみによって一義的に決まります。"
-      },
-      {
-        id: "kokushi_12", slide: 5, category: "第78回 国試問題",
-        question: "12 OS-EM法で正しいのはどれか。",
-        options: ["1. 負の画素値を生じる。", "2. 各画素の最大値を求めることに等しい。", "3. 逐次近似の回数とともに雑音が減少する。", "4. サブセット数が決まればイタレーション数は固定される。", "5. FBP法と比べて高カウント領域からのストリークアーチファクトが少ない。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】OS-EM法（逐次近似法）はFBP法と異なり、高集積部位から放射状に伸びるストリークアーチファクトを大幅に抑制できます。"
-      },
-      {
-        id: "kokushi_13", slide: 5, category: "第78回 国試問題",
-        question: "13 脳血流SPECTのZスコアで正しいのはどれか。",
-        options: ["1. SUV から算出される。", "2. 1以上を有意と評価する。", "3. 脳萎縮があると低くなる。", "4. 単位はmL/100g/minである。", "5. 正常データベースが必要である。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】Zスコア解析(eZIS等)は、同年代の「正常データベース」の平均値と標準偏差(SD)を用いて低下度合いを数値化する統計解析手法です。"
-      },
-      {
-        id: "kokushi_14", slide: 5, category: "第78回 国試問題",
-        question: "14 PET 装置で正しいのはどれか。",
-        options: ["1. 検出器を回転させてデータを収集する。", "2. 検出器リング径が小さくなると空間分解能が低下する。", "3. 体軸方向視野が長くなると散乱フラクションが低下する。", "4. silicon photomultiplier (SiPM) は磁場の影響を受けやすいため PET/MRI装置には適さない。", "5. 小型化したシンチレータの数に対して光電子増倍管の数を減らすために検出器をブロック化する。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】多数の細分化されたシンチレータ結晶を1グループとし、少数のPMTで位置計算を行うブロック検出器構成が用いられます。"
-      },
-      {
-        id: "kokushi_15", slide: 5, category: "第78回 国試問題",
-        question: "15 診断のために全身像が必要なのはどれか。2つ選べ。",
-        options: ["1. 神経芽腫の123I-MIBG", "2. 異所性副甲状腺腫の 99m Tc-MIBI", "3. 右左シャント率算出の 99m Tc-MAA", "4. Parkinson 病の123I-イオフルパン", "5. Cushing 症候群の131I-アドステロール"],
-        answers: [0, 2], multi: true,
-        explanation: "【正しい：1, 3】\n・神経芽腫の123I-MIBGは全身遠隔転移検索のため全身像が必要です。\n・99mTc-MAAによる右左シャント算出では全身像（脳・全身臓器への流入カウント）の計測が必要です。"
-      },
-      {
-        id: "kokushi_16", slide: 5, category: "第78回 国試問題",
-        question: "16 認知症の核医学検査で正しいのはどれか。2つ選べ。",
-        options: ["1. 123I-IMP の投与量は 740MBqである。", "2. 123I-イオマゼニルは前頭側頭型認知症の診断に用いられる。", "3. 123I-MIBG の心臓の集積は Lewy 小体型認知症で低下する。", "4. 早期の Alzheimer 型認知症では前頭葉の血流は保たれる。", "5. 123I-イオフルパンの線条体集積は Alzheimer 型認知症で低下する。"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】\n・Lewy小体型認知症では心臓123I-MIBG集積が著名に低下します。\n・早期アルツハイマー病では前頭葉血流は保たれ、後頭頂・後頭葉連合野（頭頂葉・後頭葉内側）の血流低下が特徴的です。"
-      },
-      {
-        id: "kokushi_17", slide: 5, category: "第78回 国試問題",
-        question: "17 心臓核医学検査で正しいのはどれか。",
-        options: ["1. 99mTc-MIBIの集積機序は能動輸送である。", "2. 123I-BMIPP は心筋内でほとんど酸化される。", "3. ジピリダモールは心筋酸素消費量を増加させる。", "4. 99mTc-テトロホスミンは再分布現象が認められる。", "5. 99mTcーピロリン酸は心アミロイドーシス診断に用いられる。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】99mTc-ピロリン酸(PYP)は、トランスサイレチン型(ATTR)心アミロイドーシスの診断において著明な心筋陽性描出を示し有用です。"
-      },
-      {
-        id: "kokushi_18", slide: 5, category: "第78回 国試問題",
-        question: "18 放射性医薬品と評価項目の組合せで正しいのはどれか。2つ選べ。",
-        options: ["1. 99mTcO4- —— 唾液腺機能", "2. 99mTc-GSA —— 胆汁の流れ", "3. 99mTc-HSA-D —— 蛋白漏出性胃腸症", "4. 99mTc-PMT —— 肝受容能", "5. 99mTc-スズコロイド —— 異所性胃粘膜"],
-        answers: [0, 2], multi: true,
-        explanation: "【正しい：1, 3】99mTcO4-は唾液腺機能評価、99mTc-HSA-Dは蛋白漏出性胃腸症（および消化管出血）の診断に用いられます。"
-      },
-      {
-        id: "kokushi_19", slide: 5, category: "第78回 国試問題",
-        question: "19 放射性医薬品投与2時間後のリンパ節シンチグラムを示す。投与部位として正しいのはどれか。",
-        options: ["1. 経口", "2. 静脈", "3. 動脈", "4. 皮下", "5. 脳脊髄腔"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】リンパ節シンチグラフィ（リンパ管・リンパ節描出）では、該当領域の「皮下（または皮内）」に放射性医薬品を投与します。"
-      },
-      {
-        id: "kokushi_20", slide: 5, category: "第78回 国試問題",
-        question: "20 177Lu-オキソドトレオチドによる核医学治療後の患者の退出基準で、体表面から1mの点における1cm線量当量率 [µSv/h] で正しいのはどれか。",
-        options: ["1. 1", "2. 5", "3. 18", "4. 30", "5. 500"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】177Luおよび131I等の放射線治療室からの退出基準線率目標は、1m線量当量率「30 µSv/h 以下」です。"
-      },
-
-      // === スライド6: ガンマカメラ (20問) ===
-      {
-        id: "gc_1", slide: 6, category: "ガンマカメラ",
-        question: "1 正しい組合せはどれか。2つ選べ。",
-        options: ["1. 131I —— 低エネルギーコリメータ", "2. 201Tl —— 低エネルギーコリメータ", "3. 67Ga —— 中エネルギーコリメータ", "4. 99mTc —— 中エネルギーコリメータ", "5. 123I —— 高エネルギーコリメータ"],
-        answers: [1, 2], multi: true,
-        explanation: "【正しい：2, 3】\n・201Tl(70-80keV) / 99mTc(140keV) : 低エネルギー(LE)\n・67Ga(93, 185, 300keV) / 111In : 中エネルギー(ME)\n・131I(364keV) : 高エネルギー(HE)"
-      },
-      {
-        id: "gc_2", slide: 6, category: "ガンマカメラ",
-        question: "2 ガンマカメラの性能評価法について正しいのはどれか。",
-        options: ["1. できるだけ高い放射能量を用いて、高計数率で収集するのが望ましい。", "2. コリメータの有無によって性能評価の値は変化しない。", "3. 総合分解能の測定には点線源を使用する。", "4. 積分均一性の値は微分均一性より低い。", "5. 固有均一性はコリメータを用いないで測定する。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】検出器本体の性能（固有性能）を評価する「固有均一性」は、コリメータを外した状態（点線源使用）で測定します。"
-      },
-      {
-        id: "gc_3", slide: 6, category: "ガンマカメラ",
-        question: "3 ガンマカメラの空間分解能を半値幅で表した場合、固有分解能 Ri、コリメータ幾何学的分解能 Rc、システム分解能 Ro の関係はどれか。",
-        options: ["1. Rc = Ri + Ro", "2. Ri = Rc + Ro", "3. Ri^2 = Rc^2 + Ro^2", "4. Ro = Ri + Rc", "5. Ro^2 = Ri^2 + Rc^2"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】総合システム分解能 Ro の自乗は、固有分解能 Ri^2 と コリメータ分解能 Rc^2 の和で表されます (Ro^2 = Ri^2 + Rc^2)。"
-      },
-      {
-        id: "gc_4", slide: 6, category: "ガンマカメラ",
-        question: "4 低エネルギー用高分解能(LEHR)コリメータで正しいのはどれか。2つ選べ。",
-        options: ["1. 高感度型より画像の分解能が良い。", "2. 汎用型より計数効率が高い。", "3. 高エネルギー用より隔壁が薄い。", "4. In-111の2ピークが同時収集できる。", "5. 脳血流の検査では使用されない。"],
-        answers: [0, 2], multi: true,
-        explanation: "【正しい：1, 3】高分解能(HR)型は高感度(HS)型より空間分解能に優れます。また低エネルギー用はガンマ線の透過を防ぐための隔壁(Septa)厚が薄く設計されています。"
-      },
-      {
-        id: "gc_5", slide: 6, category: "ガンマカメラ",
-        question: "5 ガンマカメラの性能とその評価に使用するものとの組合せで正しいのはどれか。",
-        options: ["1. 総合均一性 : 線状線源", "2. 総合分解能 : 面線源", "3. 固有空間分解能 : 点線源", "4. 固有計数率特性 : 面線源", "5. 固有エネルギー分解能 : スリットファントム"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】固有空間分解能の評価にはコリメータなしで点線源（またはスリットファントム/バーファントム）を用います。"
-      },
-      {
-        id: "gc_6", slide: 6, category: "ガンマカメラ",
-        question: "6 SPECT のデータ収集で正しいのはどれか。",
-        options: ["1. 360度収集は180度収集よりも定量性が低い。", "2. 収集カウントが4倍になるとSN比は2倍になる。", "3. 円軌道収集は近接軌道収集よりも空間分解能が高い。", "4. ピクセルサイズが小さいと投影データ数が少なくなる。", "5. ステップ収集では検出器の静止時にデータは収集されない。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】放射線計測の統計精度(SN比)は総カウント数Nの平方根に比例するため、カウントが4倍になれば√4 = 2倍となります。"
-      },
-      {
-        id: "gc_7", slide: 6, category: "ガンマカメラ",
-        question: "7 SPECT の記述で誤っているのはどれか。",
-        options: ["1. 連続回転では収集時間より検査時間が長くなる。", "2. 散乱線は被写体が大きいと増加する。", "3. サンプリング角度は6°以下が望ましい。", "4. 空間分解能は、カメラの回転半径に依存する。", "5. 円柱ファントムの断層像は、散乱補正をしても均一にはならない。"],
-        answers: [0], multi: false,
-        explanation: "【誤り：1】連続回転収集では回転運動中常にデータ収集を行うため、移動・静止を繰り返すステップ収集に比べ収集効率が高く検査時間を短縮できます。"
-      },
-      {
-        id: "gc_8", slide: 6, category: "ガンマカメラ",
-        question: "8 ウェル型シンチレーションカウンターについて正しいのはどれか。2つ選べ。",
-        options: ["1. β-線の測定に用いる。", "2. 測定時の幾何学的条件は無視できる。", "3. マルチチャンネルアナライザを有する。", "4. 4π方向の測定が可能である。", "5. キュリーメータの測定レンジより高い領域で測定可能である。"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】試料を井戸型結晶内に挿入するためほぼ全周(4π方向)の効率的ガンマ線検出が可能で、波高分析用のマルチチャンネルアナライザを備えます。"
-      },
-      {
-        id: "gc_9", slide: 6, category: "ガンマカメラ",
-        question: "9 コリメータと使用目的の組合せで正しいのはどれか。",
-        options: ["1. スラントホール : 斜め方向から撮影する。", "2. ファンビーム : 被写体を縮小して撮影する。", "3. バイラテラル : 同時2方向から撮影する。", "4. ダイバージング : 被写体を拡大して撮影する。", "5. ピンホール : 大きな被写体を対象として撮影する。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】スラントホール(Slant-hole)コリメータは、検出器面に対して斜め方向に穿孔されており、検出器を傾けずに斜位像を得ることができます。"
-      },
-      {
-        id: "gc_10", slide: 6, category: "ガンマカメラ",
-        question: "10 SPECT で正しいのはどれか。",
-        options: ["1. ピクセルサイズが小さくなるほどSN比は高い。", "2. ピクセルサイズが小さくなるほど空間分解能が低い。", "3. ピクセルサイズが小さくなるほどコントラストが高い。", "4. ピクセルサイズはコリメータに依存する。", "5. ピクセルサイズはシステム分解能の1/2以下にする。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】サンプリング定理に基づき、ピクセルサイズはシステム空間分解能(FWHM)の 1/2 以下（できれば 1/3〜1/2）に設定します。"
-      },
-      {
-        id: "gc_11", slide: 6, category: "ガンマカメラ",
-        question: "11 関係のない組合せはどれか。",
-        options: ["1. 統計誤差 —— 収集カウント", "2. 線入射方向 —— コリメータ", "3. 核種のエネルギー —— 波高分析", "4. 2核種同時収集 —— 同時計数回路", "5. 可視光への変換 —— シンチレータ"],
-        answers: [3], multi: false,
-        explanation: "【関係なし：4】2核種同時収集では波高分析器(PHA)によりエネルギースペクトルを弁別します。同時計数回路はPETの消滅放射線対の検出回路です。"
-      },
-      {
-        id: "gc_12", slide: 6, category: "ガンマカメラ",
-        question: "12 SPECT について正しいのはどれか。2つ選べ。",
-        options: ["1. 単一光子のガンマ線核種が対象となる。", "2. 検査全体の撮像時間は、通常10分以内である。", "3. 正しい画像を得るには、散乱補正や減弱補正を行う。", "4. 360度収集は180度収集より心筋コントラストが高い。", "5. 収集されたデータはプラナー像より空間分解能が劣る。"],
-        answers: [0, 2], multi: true,
-        explanation: "【正しい：1, 3】単一光子(Single Photon)放出核種を対象とし、定量性向上とアーチファクト抑制のために吸収・散乱補正を行います。"
-      },
-      {
-        id: "gc_13", slide: 6, category: "ガンマカメラ",
-        question: "13 SPECT が PETより優れている点はどれか。2つ選べ。",
-        options: ["1. 検査費用が安い。", "2. 3D収集が行える。", "3. 吸収補正が容易である。", "4. 空間分解能が良い。", "5. 二核種同時収集が可能である。"],
-        answers: [0, 4], multi: true,
-        explanation: "【正しい：1, 5】SPECTはPETに比べサイクロトロン不要等で検査費用が安く、異なるエネルギーをもつ2核種の同時収集・弁別撮影が可能です。"
-      },
-      {
-        id: "gc_14", slide: 6, category: "ガンマカメラ",
-        question: "14 ガンマカメラの性能評価で誤っているのはどれか。",
-        options: ["1. エネルギー分解能は半価層で表す。", "2. 計数率特性は線源減弱法で求める。", "3. 固有均一性の評価には積分均一性を算出する。", "4. 総合均一性の評価には LEHR コリメータを用いる。", "5. 固有空間分解能の視覚評価には鉛バーファントムを用いる。"],
-        answers: [0], multi: false,
-        explanation: "【誤り：1】エネルギー分解能は光電ピークの「半値幅(FWHM) ÷ 光電ピークエネルギー × 100 [%]」で表します（半価層ではありません）。"
-      },
-      {
-        id: "gc_15", slide: 6, category: "ガンマカメラ",
-        question: "15 SPECT で正しいのはどれか。",
-        options: ["1. 心臓の検査では円軌道で収集する。", "2. マトリックスサイズは256×256で収集する。", "3. 再構成には360度の収集データが必要である。", "4. 回転中心のずれはサイノグラムから測定できる。", "5. 均一性の評価には面線源を用いる。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】回転中心(COR)の幾何学的ズレは、点線源のサイノグラム（正弦波軌跡）の歪みや偏差を解析することで測定・補正します。"
-      },
-      {
-        id: "gc_16", slide: 6, category: "ガンマカメラ",
-        question: "16 液体シンチレーションカウンターで誤っているのはどれか。",
-        options: ["1. 同時計数回路を用いる。", "2. 自己吸収補正が必要である。", "3. エネルギーが高いと計数効率は高い。", "4. 低エネルギー β線に測定に適している。", "5. クエンチングによって計数効率が低下する。"],
-        answers: [1], multi: false,
-        explanation: "【誤り：2】試料が液体シンチレータ溶媒中に分子レベルで均一溶解するため、試料自体による「自己吸収」は実質無視できます。"
-      },
-      {
-        id: "gc_17", slide: 6, category: "ガンマカメラ",
-        question: "17 関係する組合せで正しいものはどれか。2つ選べ。",
-        options: ["1. 半導体検出器 —— NaI (Tl)", "2. 均一性 —— 光電子増倍管", "3. 核種のエネルギー —— 減弱係数", "4. 拡大画像 —— パラレルホールコリメータ", "5. 抵抗マトリックス —— 位置計算回路"],
-        answers: [1, 4], multi: true,
-        explanation: "【正しい：2, 5】\n・PMTごとのゲインのばらつきは固有均一性に直結します。\n・アンガー型カメラの位置計算回路には抵抗マトリックス回路が用いられます。"
-      },
-      {
-        id: "gc_18", slide: 6, category: "ガンマカメラ",
-        question: "18 ガンマカメラについて誤っているものはどれか。",
-        options: ["1. 平行多孔コリメータの厚さが大きくなると空間分解能は高くなる。", "2. シンチレータの厚域が薄くなると分解能は高くなる。", "3. 入射線エネルギーが高いほどシンチレータの光電吸収率は高くなる。", "4. 光電子増倍管は真空管の原理を応用している。", "5. 波高分析回路により2核種同時収集が可能である。"],
-        answers: [2], multi: false,
-        explanation: "【誤り：3】ガンマ線のエネルギーが高くなるほど、物質（シンチレータ）中の光電吸収断面積は低下（光電吸収率は低下）します。"
-      },
-      {
-        id: "gc_19", slide: 6, category: "ガンマカメラ",
-        question: "19 X線CT を用いた SPECT 減弱補正でCT 値から線減弱係数への変換テーブル作成に関係するのはどれか。2つ選べ。",
-        options: ["1. 収集時間", "2. CT 管電圧", "3. 被検者の体格", "4. 放射性医薬品の投与量", "5. 放射性核種のエネルギー"],
-        answers: [1, 4], multi: true,
-        explanation: "【正しい：2, 5】CT値からSPECT用減弱係数(μ)への変換には、CT撮影時の「管電圧（実効X線エネルギー）」と測定対象の「核種ガンマ線エネルギー」が必要です。"
-      },
-      {
-        id: "gc_20", slide: 6, category: "ガンマカメラ",
-        question: "20 以下の文章で正しいのはどれか。",
-        options: ["1. CZT 半導体検出器のエネルギー分解能はアンガー型より優れる。", "2. CdTe半導体検出器は常時冷却が必要である。", "3. ドーズキャリブレータは井戸型シンチレータで測定している。", "4. 微弱な線を測定する時にはキュリーメータを使用する。", "5. PET 核種の測定はウェル型シンチレーションカウンターを用いる。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】CZT (テルル化亜鉛カドミウム) 半導体検出器はNaI(Tl)アンガー型カメラに比べ極めて高いエネルギー分解能を有します。"
-      },
-
-      // === スライド7: 放射性医薬品・治療 (20問) ===
-      {
-        id: "pharm_1", slide: 7, category: "放射性医薬品・治療",
-        question: "1 疾患と放射性医薬品の組み合わせで誤っているのはどれか。",
-        options: ["1. 脳梗塞 —— Tc-99m HMPAO", "2. 狭心症 —— Tc-99m MIBI", "3. 肺高血圧 —— Tc-99m DMSA", "4. 胆嚢炎 —— Tc-99m PMT", "5. 肝硬変 —— Tc-99m スズコロイド"],
-        answers: [2], multi: false,
-        explanation: "【誤り：3】肺高血圧（および肺血流シンチ）には 99mTc-MAA を使用します。99mTc-DMSAは腎静態シンチ用です。"
-      },
-      {
-        id: "pharm_2", slide: 7, category: "放射性医薬品・治療",
-        question: "2 放射性医薬品の投与直後から撮像を開始するのはどれか。",
-        options: ["1. 線条体シンチグラフィ", "2. 骨シンチグラフィ", "3. Ga シンチグラフィ", "4. 心筋梗塞シンチグラフィ", "5. 肺換気シンチグラフィ"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】81mKr等のガスを用いた肺換気シンチグラフィは吸入・投与直後（ダイナミック/スタティック）より撮像を開始します。"
-      },
-      {
-        id: "pharm_3", slide: 7, category: "放射性医薬品・治療",
-        question: "3 201Tl-塩化タリウムの集積機序として正しいのはどれか。",
-        options: ["1. 化学吸着", "2. 動脈塞栓", "3. 細胞膜での能動輸送", "4. 分圧差による拡散", "5. 受容体への結合"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】201Tl+ はカリウム(K+)の生理的同族体であり、心筋細胞膜上の Na+/K+ ATPase ポンプによる能動輸送で取り込まれます。"
-      },
-      {
-        id: "pharm_4", slide: 7, category: "放射性医薬品・治療",
-        question: "4 放射性薬剤と検査目的の組合せで正しいのはどれか。2つ選べ。",
-        options: ["1. Tc-99m DTPA : 尿路排泄障害の診断", "2. I-123 IMZ : 脳腫瘍の再発診断", "3. I-123 MIBG : 副腎皮質腫瘍の検出", "4. F-18 PSMA : 神経内分泌腫瘍の検索", "5. F-18 FDG : 心筋バイアビリティの診断"],
-        answers: [0, 4], multi: true,
-        explanation: "【正しい：1, 5】\n・99mTc-DTPAは糸球体ろ過率測定や尿路排泄障害評価に用いられます。\n・18F-FDG PETは虚血心筋の生き残り（心筋バイアビリティ）診断に有効です。"
-      },
-      {
-        id: "pharm_5", slide: 7, category: "放射性医薬品・治療",
-        question: "5 集積した場合に腫瘍の種類を推定できるのはどれか。2つ選べ。",
-        options: ["1. F-18 FDG", "2. Ga-67 クエン酸ガリウム", "3. I-123 MIBG", "4. I-131 ヨウ化ナトリウム", "5. Tl-201 塩化タリウム"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】123I-MIBG（神経芽腫・褐色細胞腫）および131I-NaI（甲状腺癌）は、組織受容体・取り込み機構が特異的であるため集積により腫瘍種類を推定できます。"
-      },
-      {
-        id: "pharm_6", slide: 7, category: "放射性医薬品・治療",
-        question: "6 インビボ診断用放射性医薬品として望ましいのはどれか。",
-        options: ["1. 全身に均一に分布する。", "2. 物理的半減期は短いほどよい。", "3. ガンマ線エネルギーは100keV以下がよい。", "4. 複数のガンマ線エネルギーをもつ核種がよい。", "5. β-線を放出しない。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】診断用医薬品では不要な体内被ばくの原因となるβ-線を放出せず、単一の適切なエネルギ一ガンマ線(100〜200keV)を放出するものが理想です。"
-      },
-      {
-        id: "pharm_7", slide: 7, category: "放射性医薬品・治療",
-        question: "7 核医学検査に関係する組合せで誤っているのはどれか。",
-        options: ["1. 骨シンチグラフィ —— 排尿", "2. 副腎皮質シンチグラフィ —— ルゴール液", "3. 肺血流シンチグラフィ —— 絶食", "4. 脳血流シンチグラフィ —— 安静", "5. 18F-FDG PET —— 絶食"],
-        answers: [2], multi: false,
-        explanation: "【誤り：3】肺血流シンチグラフィ（99mTc-MAA静注）では絶食の前処置は不要です。"
-      },
-      {
-        id: "pharm_8", slide: 7, category: "放射性医薬品・治療",
-        question: "8 放射性医薬品と集積機序の組合せで誤っているのはどれか。",
-        options: ["1. Tc-MAA —— 毛細管栓塞", "2. I-123 イオマゼニル —— 受容体結合", "3. Tc-スズコロイド —— 異物貪食作用", "4. I-123 IMP —— 脂溶性受動拡散", "5. Tc-MDP —— 化学結合"],
-        answers: [1], multi: false,
-        explanation: "【正答基準：2】123I-イオマゼニルは中枢性ベンゾジアゼピン受容体に特異的結合します。「生体物質類似受容体...」等の誤記表現弁別。"
-      },
-      {
-        id: "pharm_9", slide: 7, category: "放射性医薬品・治療",
-        question: "9 インビボ用放射性医薬品の特徴で正しいのはどれか。",
-        options: ["1. 診断用では薬理作用が大きい。", "2. 原子炉で作成されるものがよい。", "3. 一般の医薬品に比べて有効期間が長い。", "4. 治療用では β-線を放出する核種がよい。", "5. ヨード造影剤と比べてアナフィラキシー様症状の発生率が高い。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】内用療法（治療用放射性医薬品）では、病変局所に短飛程のエネルギーを与えるβ-線（またはα線）放出核種が用いられます。"
-      },
-      {
-        id: "pharm_10", slide: 7, category: "放射性医薬品・治療",
-        question: "10 健常成人で肝集積が強い放射性医薬品はどれか。2つ選べ。",
-        options: ["1. Ga-67 クエン酸ガリウム", "2. 99mTcO4-", "3. 99mTc-DTPA", "4. In-111 塩化インジウム", "5. 131I-ヨウ化ナトリウム"],
-        answers: [0, 3], multi: true,
-        explanation: "【正しい：1, 4】67Ga-クエン酸および111In-塩化インジウムは血中のトランスフェリンと結合し、肝臓に強い生理的集積を示します。"
-      },
-      {
-        id: "pharm_11", slide: 7, category: "放射性医薬品・治療",
-        question: "11 投与方法で誤っている組合せはどれか。",
-        options: ["1. 心筋血流シンチグラフィ —— 静脈注射", "2. 脳槽シンチグラフィ —— 腰椎穿刺", "3. 肺換気シンチグラフィ —— 経気道投与", "4. リンパ節シンチグラフィ —— 静脈注射", "5. 交感神経シンチグラフィ —— 静脈注射"],
-        answers: [3], multi: false,
-        explanation: "【誤り：4】センチネルリンパ節・リンパ節シンチグラフィでは、目的の支配領域の「皮下（または皮内）」に局所投与します。"
-      },
-      {
-        id: "pharm_12", slide: 7, category: "放射性医薬品・治療",
-        question: "12 同一患者に同日複数の検査を行う場合の適切な順序はどれか。ただし131I(74MBq), 67Ga(74MBq), 99mTc(740MBq)とする。",
-        options: ["1. 67Ga -> 131I -> 99mTc", "2. 67Ga -> 99mTc -> 131I", "3. 99mTc -> 67Ga -> 131I", "4. 99mTc -> 131I -> 67Ga", "5. 131I -> 99mTc -> 67Ga"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】短半減期かつエネルギー散乱の影響を考慮し、半減期が短くエネルギーが低い 99mTc(6時間) -> 67Ga(78時間) -> 131I(8日) の順で行います。"
-      },
-      {
-        id: "pharm_13", slide: 7, category: "放射性医薬品・治療",
-        question: "13 健常人で有効半減期が最も短い放射性医薬品はどれか。",
-        options: ["1. 99mTc-MAA", "2. 99mTc-MAG3", "3. 99mTc-MDP", "4. 99mTc-PMT", "5. 99mTc-スズコロイド"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】99mTc-MAG3は投与後速やかに腎尿細管から尿中へ排泄されるため、生物学的半減期が非常に短く有効半減期も最小となります。"
-      },
-      {
-        id: "pharm_14", slide: 7, category: "放射性医薬品・治療",
-        question: "14 甲状腺機能亢進症の 131I 内照射療法における甲状腺線量推定に必要でないのはどれか。",
-        options: ["1. 131I 投与量", "2. 甲状腺重量", "3. 尿中 131I 排泄量", "4. 甲状腺 131I 摂取率", "5. 甲状腺 131I 有効半減期"],
-        answers: [2], multi: false,
-        explanation: "【必要なし：3】吸収線量算出式 D ∝ (投与量 × 摂取率 × 有効半減期) / 甲状腺重量 であり、尿中排泄量の測定は直接必要ありません。"
-      },
-      {
-        id: "pharm_15", slide: 7, category: "放射性医薬品・治療",
-        question: "15 健常者において腎臓への集積・排泄が最も少ないのはどれか。",
-        options: ["1. 18F-FDG", "2. 99mTc-MDP", "3. 111In-DTPA", "4. 99mTc-MAA", "5. 201TlCl"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】99mTc-MAAは静注後、肺の毛細血管網に機械的塞栓(一時的トラップ)されるため、腎臓へはほとんど移行しません。"
-      },
-      {
-        id: "pharm_16", slide: 7, category: "放射性医薬品・治療",
-        question: "16 放射性医薬品投与10分後の画像で甲状腺、心筋、胃粘膜への集積を認めた。投与されたのはどれか。",
-        options: ["1. 67Ga-クエン酸ガリウム", "2. 99mTcO4-", "3. 99mTc-MIBI", "4. 111In-塩化インジウム", "5. 123I-ヨウ化ナトリウム"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】99mTc-MIBIは心筋、副甲状腺、甲状腺等に集積し、一部は胃粘膜や腸管へも描出されます。"
-      },
-      {
-        id: "pharm_17", slide: 7, category: "放射性医薬品・治療",
-        question: "17 核医学画像とMR 画像の融合画像において、心筋(A)および肝臓(B)に高集積像を認めた。正しいのを2つ選べ。",
-        options: ["1. 18F-FDGによる画像である。", "2. Ga-クエン酸を投与している。", "3. Aは転移性の肺腫瘍である。", "4. Bは肝臓に転移した腫瘍である。", "5. この薬剤は糞便から排出される。"],
-        answers: [0, 3], multi: true,
-        explanation: "【正しい：1, 4】心筋への高い生理的集積(A)および肝転移巣(B)への糖代謝異常高集積を示す 18F-FDG PET画像です。"
-      },
-      {
-        id: "pharm_18", slide: 7, category: "放射性医薬品・治療",
-        question: "18 131I-NaI 内用療法で正しいのはどれか。2つ選べ。",
-        options: ["1. 前立腺癌の治療に用いる。", "2. 放射線治療病室からの退出基準は体内残留量37MBq 以下である。", "3. 医薬品は口から内服投与で行う。", "4. 授乳していても状態によっては治療に用いる。", "5. 甲状腺機能亢進症の治療に用いる。"],
-        answers: [2, 4], multi: true,
-        explanation: "【正しい：3, 5】131I-NaIのカプセル内服により、バセドウ病（甲状腺機能亢進症）や転移性甲状腺癌の内用療法を行います。（※授乳は絶対禁忌）"
-      },
-      {
-        id: "pharm_19", slide: 7, category: "放射性医薬品・治療",
-        question: "19 核医学治療について正しいのはどれか。",
-        options: ["1. ルテチウムによる治療はLu-177のガンマ線が主流である。", "2. MIBGによる治療は前処置としてヨード制限を行う。", "3. B細胞悪性リンパ腫の治療は In-111 のエネルギーを使う。", "4. PSMA の核医学治療は転移性悪性腫瘍に有効である。", "5. ゾーフィゴの治療効果は骨シンチを用いて評価する。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】177Lu-PSMA治療は、去勢抵抗性・転移性前立腺癌のPSMA陽性病変に対して高い有効性を示します。"
-      },
-      {
-        id: "pharm_20", slide: 7, category: "放射性医薬品・治療",
-        question: "20 次の核種の製造方法について正しい組合せはどれか。2つ選べ。",
-        options: ["1. 81mKr —— ジェネレータ", "2. 67Ga —— 原子炉", "3. 201Tl —— ジェネレータ", "4. 131I —— サイクロトロン", "5. 99mTc —— ジェネレータ"],
-        answers: [0, 4], multi: true,
-        explanation: "【正しい：1, 5】\n・81Rb-81mKr ジェネレータ\n・99Mo-99mTc ジェネレータ\n※67Ga/201Tlはサイクロトロン、131Iは原子炉(核分裂生成物)で製造されます。"
-      },
-
-      // === スライド8: 脳・心臓 (20問) ===
-      {
-        id: "brain_1", slide: 8, category: "脳・心臓",
-        question: "1 脳血流 SPECT で行われる画像統計解析で正しいのはどれか。2つ選べ。",
-        options: ["1. 投影データを用いて解析する。", "2. 全年齢で共通の正常データベースを用いる。", "3. 脳の部位ごとに正常データベースと比較する。", "4. 放射性医薬品ごとに異なる正常データベースを用いる。", "5. Alzheimer 型認知症の診断では有用性が低い。"],
-        answers: [2, 3], multi: true,
-        explanation: "【正しい：3, 4】eZIS等の統計解析では、解剖学的標準化後に各脳部位ごとの正常データベース（年齢層・医薬品別に構築）と統計比較を行います。"
-      },
-      {
-        id: "brain_2", slide: 8, category: "脳・心臓",
-        question: "2 ポジトロン放射性薬剤と使用目的の組合せで正しいのはどれか。",
-        options: ["1. F-18 FDG : 骨折の診断", "2. N-13 NH3 : 心筋血流量の測定", "3. O-15 CO ガス : 悪性腫瘍の検査", "4. O-15 O2 ガス : 脳局所血流量の測定", "5. O-15 CO2 ガス : 脳局所血液量の測定"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】13N-アンモニア(NH3) PETは、心筋血流の絶対定量評価における標準的薬剤です。"
-      },
-      {
-        id: "brain_3", slide: 8, category: "脳・心臓",
-        question: "3 心臓核医学検査で正しいのはどれか。",
-        options: ["1. 99mTc-PYP : 心筋梗塞、心アミロイドーシス", "2. 99mTc-MIBIは急性心筋梗塞巣に集積する。", "3. 201TlCl は受動拡散によって心筋に取り込まれる。", "4. 123I-MIBGは心筋の脂肪酸代謝を画像化している。", "5. 123I-BMIPP は心筋の交感神経活性を画像化している。"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】99mTc-ピロリン酸(PYP)は、発症後数日の急性心筋梗塞巣およびATTR型心アミロイドーシスへの異常集積の診断に用いられます。"
-      },
-      {
-        id: "brain_4", slide: 8, category: "脳・心臓",
-        question: "4 髄腔内投与をするのはどれか。",
-        options: ["1. Tc-99m ECD", "2. Tc-99m HMPAO", "3. In-111 DTPA", "4. In-111 塩化インジウム", "5. I-123 IMP"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】111In-DTPAを用いた脳脊髄腔（脳槽）シンチグラフィでは、腰椎穿刺により髄腔内（クモ膜下腔）に投与します。"
-      },
-      {
-        id: "brain_5", slide: 8, category: "脳・心臓",
-        question: "5 心電図同期心筋SPECTにおける解析で正しいのはどれか。",
-        options: ["1. 左室肥大の影響を受けない。", "2. 拡張期の心機能指標は得られない。", "3. 小さな心臓では左室容量が過少評価となる。", "4. R-R間隔の分割数が多くなるとSN比が向上する。", "5. R-R間隔の分割数が少なくなると収縮末期容量は過小評価となる。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】心電図同期のR-R分割数が少ない(8分割等)と時間分解能が低下し、収縮末期容量(ESV)は過大評価、駆出率(EF)は過小評価されます。"
-      },
-      {
-        id: "brain_6", slide: 8, category: "脳・心臓",
-        question: "6 認知症の核医学検査で正しいのはどれか。",
-        options: ["1. I-123 IMP投与3時間後の画像で診断する。", "2. I-123 MIBGの心臓の集積は前頭側頭型認知症で低下する。", "3. 画像統計解析で若年健常者から得られたデータベースと比較する。", "4. I-123 イオマゼニルは Lewy 小体型認知症の診断に用いられる。", "5. 早期の Alzheimer 型認知症では前頭葉の血流は保たれる。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】早期アルツハイマー病では前頭葉血流は比較的よく保たれ、後頭頂野・頂頭葉連合野および帯状回後部の血流低下が先行します。"
-      },
-      {
-        id: "brain_7", slide: 8, category: "脳・心臓",
-        question: "7 正常脳核医学画像で大脳皮質灰白質に高い集積を示す。使用された放射性医薬品はどれか。",
-        options: ["1. 123I-IMP", "2. 18F-FDG", "3. 15O-CO2 ガス", "4. 123I-イオフルパン", "5. 18F-フルテメタモル"],
-        answers: [0], multi: false,
-        explanation: "【正しい：1】123I-IMP等の脳血流製剤は、神経細胞が密で血流の豊富な「灰白質」に強く集積します（※アミロイドPETは白質に集積）。"
-      },
-      {
-        id: "brain_8", slide: 8, category: "脳・心臓",
-        question: "8 脳槽シンチグラフィで正しいのはどれか。",
-        options: ["1. Tc-99m ECDを使用する。", "2. 経時的に複数回の撮影を行う。", "3. 頸部の髄腔に放射性医薬品を投与する。", "4. 脳脊髄液減少症では放射性同位元素の側脳室への逆流を認める。", "5. 正常圧水頭症では放射性医薬品投与後早期から膀胱の描出を認める。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】111In-DTPAを腰椎穿刺投与後、3, 6, 24, 48時間後などの経時的マルチタイム撮影を行います。"
-      },
-      {
-        id: "brain_9", slide: 8, category: "脳・心臓",
-        question: "9 99mTc 心筋血流製剤でアデノシン負荷時前壁中隔に欠損、安静時改善（再分布様所見）を示した。病態として正しいのはどれか。",
-        options: ["1. 側壁の虚血", "2. 下壁の虚血", "3. 前壁中隔の虚血", "4. 側壁の心筋梗塞", "5. 前壁中隔の心筋梗塞"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】負荷時集積低下・安静時正常化のパターンは、該当領域（前壁中隔）の「誘発心筋虚血（梗塞なし）」を示します。"
-      },
-      {
-        id: "brain_10", slide: 8, category: "脳・心臓",
-        question: "10 心筋血流と心機能の同時評価を行うのに適する放射性医薬品と収集法の組合せで正しいのはどれか。",
-        options: ["1. Tc-99m PYP : 動態プラナー撮影", "2. Tc-99m MIBI : 心電図同期 SPECT", "3. Tc-99m tetrofosmin : 呼吸同期SPECT", "4. I-123 MIBG : 心電図同期SPECT", "5. I-123 BMIPP : 動態プラナー撮影"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】99mTc-MIBI/テトロホスミンを用いた「心電図同期SPECT(QGS解析等)」により、心筋血流分布と左室機能(EF, ESV, EDV, 壁運動)を同時評価します。"
-      },
-      {
-        id: "brain_11", slide: 8, category: "脳・心臓",
-        question: "11 99mTc 標識脳血流シンチグラフィ製剤と Patlak plot 法を用いた局所脳血流の定量に必要な手技はどれか。2つ選べ。",
-        options: ["1. 静脈採血", "2. 1点動脈採血", "3. 持続動脈採血", "4. SPECT", "5. 動態プラナー撮影"],
-        answers: [3, 4], multi: true,
-        explanation: "【正しい：4, 5】99mTc製剤(ECD/HMPAO)でのPatlak plot法定量には、「頭部〜胸部動態プラナー撮影（入力関数・初回循環計測）」と「頭部SPECT撮影」を組み合わせて行います。"
-      },
-      {
-        id: "brain_12", slide: 8, category: "脳・心臓",
-        question: "12 脳 SPECT で正しいのはどれか。",
-        options: ["1. 123I-IMP は主に線条体に集積する。", "2. 123I-イオマゼニルは大脳白質に集積する。", "3. 123I-イオフルパンは投与後速やかに撮影する。", "4. 99mTc-HMPAO は標識後数時間は安定である。", "5. 99mTc-ECD は高血流域で血流量を過小評価する。"],
-        answers: [4], multi: false,
-        explanation: "【正しい：5】99mTc-ECDは酵素分解によるトラップ機序のため、高血流域で抽出率が飽和し血流量を過小評価（直線性低下）する傾向があります。"
-      },
-      {
-        id: "brain_13", slide: 8, category: "脳・心臓",
-        question: "13 早期 Alzheimer 型認知症の脳血流 SPECT で血流低下所見がみられやすい部位はどれか。",
-        options: ["1. 視床", "2. 小脳", "3. 後頭葉", "4. 頭頂葉", "5. 運動感覚野"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】アルツハイマー型認知症では、初期より「頂頭葉連合野（後頭頂野）」や「後節帯状回・楔前部」で特有の血流・代謝低下が見られます。"
-      },
-      {
-        id: "brain_14", slide: 8, category: "脳・心臓",
-        question: "14 脳血流SPECT軸位断層像において、大脳基底核の外側・視床の外側前に位置する「被殻(Putamen)」を示す部位はどれか。",
-        options: ["1. ア (前頭葉)", "2. イ (被殻)", "3. ウ (視床)", "4. エ (側頭葉)", "5. オ (後頭葉)"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】脳解剖において、尾状核頭の内側・視床の外側前方に位置するレンズ核の外側面が「イ：被殻(Putamen)」です。"
-      },
-      {
-        id: "brain_15", slide: 8, category: "脳・心臓",
-        question: "15 脳血流シンチグラフィに用いないのはどれか。",
-        options: ["1. Tc-99m ECD", "2. Tc-99m HMPAO", "3. I-123 IMP", "4. I-123 イオマゼニル", "5. Xe-133"],
-        answers: [3], multi: false,
-        explanation: "【用いない：4】123I-イオマゼニルは「中枢性ベンゾジアゼピン受容体シンチ（てんかん焦点診断）」用であり、脳血流製剤ではありません。"
-      },
-      {
-        id: "brain_16", slide: 8, category: "脳・心臓",
-        question: "16 急性心筋梗塞巣を陽性像（Hot spot）として描出するのはどれか。",
-        options: ["1. Tc-99m MIBI", "2. Tc-99m テトロフォスミン", "3. Tc-99m ピロリン酸", "4. I-123 BMIPP", "5. I-123 MIBG"],
-        answers: [2], multi: false,
-        explanation: "【正しい：3】99mTc-ピロリン酸(PYP)は壊死心筋内のカルシウム沈着と結合し、急性心筋梗塞巣を強陽性像(Hot spot)として描出します。"
-      },
-      {
-        id: "brain_17", slide: 8, category: "脳・心臓",
-        question: "17 脳血流シンチグラフィで正しいのはどれか。",
-        options: ["1. 負荷にアデノシンを用いる。", "2. 灰白質は白質よりも集積が強い。", "3. SPECT では180度のデータを収集する。", "4. 脳梗塞の発症直後には異常がみられない。", "5. アルツハイマー病では側頭頭頂葉の集積が増加する。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】脳血流量は神経細胞の集密する大脳皮質灰白質で白質より約3〜4倍多いため、灰白質に強く集積します。（※脳血管拡張負荷にはアセタゾラミドを使用）"
-      },
-      {
-        id: "brain_18", slide: 8, category: "脳・心臓",
-        question: "18 運動負荷 201Tl 塩化タリウム心筋血流 SPECTで正しいのはどれか。",
-        options: ["1. 負荷時検査よりも安静時検査を先に行う。", "2. 運動負荷終了後約30分で撮影を開始する。", "3. 運動負荷終了直後に 201Tl-塩化タリウムを投与する。", "4. 虚血部位では201Tl-塩化タリウムの洗い出しが遅い。", "5. 201Tl-塩化タリウムは受動拡散によって心筋細胞に集積する。"],
-        answers: [3], multi: false,
-        explanation: "【正しい：4】虚血心筋部位では201Tlの初期取り込みが低く、その後の洗い出し(washout)も正常部に比べ遅延（クリアランスが遅い）します。"
-      },
-      {
-        id: "brain_19", slide: 8, category: "脳・心臓",
-        question: "19 心筋血流シンチグラフィで正しいのはどれか。2つ選べ。",
-        options: ["1. 左室の短軸・長軸断面を再構成する。", "2. 運動負荷検査で心筋血流量を定量する。", "3. 心電図同期収集法で心機能を評価できる。", "4. ブルズアイ表示は血流分布を三次元表示したものである。", "5. 心筋梗塞では負荷時の血流低下部位が安静時に改善する。"],
-        answers: [0, 2], multi: true,
-        explanation: "【正しい：1, 3】\n・心筋SPECTでは左室長軸に沿った短軸像(Short axis)および垂直/水平長軸像を再構成します。\n・心電図同期収集(gated SPECT)により駆出率や壁運動などの心機能を同時評価できます。"
-      },
-      {
-        id: "brain_20", slide: 8, category: "脳・心臓",
-        question: "20 心プールシンチグラフィで正しいのはどれか。",
-        options: ["1. 99mTc MAA が用いられる。", "2. 右室駆出率の測定にはファーストパス法が適する。", "3. ファーストパス法は300から500 心拍分のデータを加算する。", "4. 平衡時法は左側面像を用いて左室駆出率を求める。", "5. 平衡時法でのR-R間隔の分割数は8から16程度とする。"],
-        answers: [1], multi: false,
-        explanation: "【正しい：2】ファーストパス(First-pass)法は初回血管通過時の過渡的データを高速計測するため、右心系と左心系の重なりが少なく「右室駆出率(RVEF)」測定に極めて適しています。"
-      }
-    ];
-
-    // --- 各分野の情報定義 ---
-    const sectionsMeta = [
-      { id: 1, title: "PET装置", count: 20, icon: "fa-ring" },
-      { id: 2, title: "内分泌・腫瘍", count: 20, icon: "fa-dna" },
-      { id: 3, title: "画像処理", count: 20, icon: "fa-sliders" },
-      { id: 4, title: "呼吸器・その他", count: 20, icon: "fa-lungs" },
-      { id: 5, title: "第78回 国試問題", count: 20, icon: "fa-graduation-cap" },
-      { id: 6, title: "ガンマカメラ", count: 20, icon: "fa-camera font-mono" },
-      { id: 7, title: "放射性医薬品・治療", count: 20, icon: "fa-vial" },
-      { id: 8, title: "脳・心臓", count: 20, icon: "fa-brain" },
-    ];
-
-    // --- 状態管理 ---
-    let state = {
-      darkMode: false,
-      userAnswers: {}, // { [questionId]: { answers: [], isCorrect: bool } }
-      bookmarks: [], // [ questionId, ... ]
-      wrongQuestions: [], // [ questionId, ... ]
-      settings: {
-        shuffleQuestions: false,
-        shuffleOptions: false
-      },
-      // クイズ実行時状態
-      currentQuiz: {
-        mode: '', // 'section', 'random_all', 'bookmarks', 'wrong'
-        sectionId: null,
-        questions: [],
-        currentIndex: 0,
-        userSelections: [],
-        isSubmitted: false,
-        results: [] // 各問の結果
-      }
-    };
-
-    // 初期化
-    window.addEventListener('DOMContentLoaded', () => {
-      loadStorage();
-      initTheme();
-      renderDashboard();
-    });
-
-    // --- ローカルストレージ管理 ---
-    function loadStorage() {
-      try {
-        const saved = localStorage.getItem('pet_quiz_state_v1');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state.userAnswers = parsed.userAnswers || {};
-          state.bookmarks = parsed.bookmarks || [];
-          state.wrongQuestions = parsed.wrongQuestions || [];
-          state.settings = parsed.settings || state.settings;
-          state.darkMode = parsed.darkMode || false;
-        }
-      } catch (e) {
-        console.error("Storage load error", e);
-      }
-    }
-
-    function saveStorage() {
-      try {
-        localStorage.setItem('pet_quiz_state_v1', JSON.stringify({
-          userAnswers: state.userAnswers,
-          bookmarks: state.bookmarks,
-          wrongQuestions: state.wrongQuestions,
-          settings: state.settings,
-          darkMode: state.darkMode
-        }));
-      } catch (e) {
-        console.error("Storage save error", e);
-      }
-    }
-
-    // テーマ切り替え
-    function initTheme() {
-      if (state.darkMode) {
-        document.documentElement.classList.add('dark');
-        document.getElementById('theme-icon').className = 'fas fa-sun text-lg text-amber-400';
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.getElementById('theme-icon').className = 'fas fa-moon text-lg text-slate-500';
-      }
-    }
-
-    function toggleDarkMode() {
-      state.darkMode = !state.darkMode;
-      initTheme();
-      saveStorage();
-    }
-
-    // --- ダッシュボード描画 ---
-    function renderDashboard() {
-      // 統計情報計算
-      const totalAnswered = Object.keys(state.userAnswers).length;
-      const correctCount = Object.values(state.userAnswers).filter(a => a.isCorrect).length;
-      const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
-
-      document.getElementById('stat-answered').textContent = `${totalAnswered} / 160`;
-      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
-      document.getElementById('stat-bookmarks').textContent = state.bookmarks.length;
-      document.getElementById('stat-wrong').textContent = state.wrongQuestions.length;
-
-      document.getElementById('btn-bookmark-count').textContent = state.bookmarks.length;
-      document.getElementById('btn-wrong-count').textContent = state.wrongQuestions.length;
-
-      // 設定トグル状態
-      document.getElementById('setting-shuffle-q').checked = state.settings.shuffleQuestions;
-      document.getElementById('setting-shuffle-o').checked = state.settings.shuffleOptions;
-
-      // イベント割り当て
-      document.getElementById('setting-shuffle-q').onchange = (e) => {
-        state.settings.shuffleQuestions = e.target.checked;
-        saveStorage();
-      };
-      document.getElementById('setting-shuffle-o').onchange = (e) => {
-        state.settings.shuffleOptions = e.target.checked;
-        saveStorage();
-      };
-
-      // セクションカードの生成
-      const grid = document.getElementById('section-grid');
-      grid.innerHTML = '';
-
-      sectionsMeta.forEach(sec => {
-        const secQuestions = rawQuizData.filter(q => q.slide === sec.id);
-        const answeredSec = secQuestions.filter(q => state.userAnswers[q.id]);
-        const correctSec = secQuestions.filter(q => state.userAnswers[q.id] && state.userAnswers[q.id].isCorrect);
-        const secAccuracy = answeredSec.length > 0 ? Math.round((correctSec.length / answeredSec.length) * 100) : 0;
-
-        const card = document.createElement('div');
-        card.className = "bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between space-y-4 group";
-        card.onclick = () => startMode('section', sec.id);
-
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                <i class="fas ${sec.icon}"></i>
-              </span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
-                Slide ${sec.id}
-              </span>
-            </div>
-            <h3 class="font-bold text-base text-slate-800 dark:text-slate-100 mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${sec.title}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">全 ${sec.count} 問</p>
-          </div>
-
-          <div class="space-y-1.5 border-t pt-3 border-slate-100 dark:border-slate-700/60">
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-500 dark:text-slate-400">進捗度</span>
-              <span class="font-bold text-slate-700 dark:text-slate-200">${answeredSec.length} / ${sec.count} (${secAccuracy}%)</span>
-            </div>
-            <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
-              <div class="bg-indigo-600 h-full rounded-full" style="width: ${(answeredSec.length / sec.count) * 100}%"></div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function showDashboard() {
-      document.getElementById('view-dashboard').classList.remove('hidden');
-      document.getElementById('view-quiz').classList.add('hidden');
-      document.getElementById('view-result').classList.add('hidden');
-      renderDashboard();
-    }
-
-    // --- クイズモード開始 ---
-    function startMode(mode, sectionId = null) {
-      let questions = [];
-
-      if (mode === 'section') {
-        questions = rawQuizData.filter(q => q.slide === sectionId);
-      } else if (mode === 'random_all') {
-        questions = [...rawQuizData];
-      } else if (mode === 'bookmarks') {
-        questions = rawQuizData.filter(q => state.bookmarks.includes(q.id));
-        if (questions.length === 0) {
-          alert('ブックマークされた問題がありません。');
-          return;
-        }
-      } else if (mode === 'wrong') {
-        questions = rawQuizData.filter(q => state.wrongQuestions.includes(q.id));
-        if (questions.length === 0) {
-          alert('要復習（間違えた）問題がありません！素晴らしい！');
-          return;
-        }
-      }
-
-      // 問題順シャッフル
-      if (state.settings.shuffleQuestions || mode === 'random_all') {
-        questions = arrayShuffle([...questions]);
-      }
-
-      state.currentQuiz = {
-        mode: mode,
-        sectionId: sectionId,
-        questions: questions,
-        currentIndex: 0,
-        userSelections: [],
-        isSubmitted: false,
-        results: []
-      };
-
-      document.getElementById('view-dashboard').classList.add('hidden');
-      document.getElementById('view-quiz').classList.remove('hidden');
-      document.getElementById('view-result').classList.add('hidden');
-
-      renderCurrentQuestion();
-    }
-
-    function arrayShuffle(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-      return array;
-    }
-
-    // --- 現在の問題の表示 ---
-    function renderCurrentQuestion() {
-      const qState = state.currentQuiz;
-      const q = qState.questions[qState.currentIndex];
-
-      qState.userSelections = [];
-      qState.isSubmitted = false;
-
-      // カテゴリ・進捗バッジ
-      document.getElementById('quiz-category-badge').textContent = `${q.category} (Slide ${q.slide})`;
-      document.getElementById('quiz-progress-text').textContent = `問題 ${qState.currentIndex + 1} / ${qState.questions.length}`;
-      
-      const progressPercent = ((qState.currentIndex) / qState.questions.length) * 100;
-      document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
-
-      // 複数選択バッジ
-      const multiBadge = document.getElementById('quiz-multi-badge');
-      if (q.multi) {
-        multiBadge.textContent = "複数選択（2つ選べ）";
-        multiBadge.className = "shrink-0 px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300";
-      } else {
-        multiBadge.textContent = "単一選択";
-        multiBadge.className = "shrink-0 px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
-      }
-
-      // ブックマーク状態
-      updateBookmarkIconState(q.id);
-
-      // 問題文
-      document.getElementById('quiz-question-text').textContent = q.question;
-
-      // 選択肢作成 (シャッフル設定反映)
-      let optionsWithIndex = q.options.map((opt, idx) => ({ text: opt, originalIndex: idx }));
-      if (state.settings.shuffleOptions) {
-        optionsWithIndex = arrayShuffle(optionsWithIndex);
-      }
-
-      const container = document.getElementById('quiz-options-container');
-      container.innerHTML = '';
-
-      optionsWithIndex.forEach((item) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.origIdx = item.originalIndex;
-        btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition flex items-center justify-between select-none space-x-3";
-        btn.onclick = () => selectOption(item.originalIndex, btn, q.multi);
-
-        btn.innerHTML = `
-          <div class="flex items-center space-x-3">
-            <span class="option-check-icon w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center shrink-0 text-xs"></span>
-            <span class="text-sm md:text-base font-medium">${item.text}</span>
-          </div>
-        `;
-        container.appendChild(btn);
-      });
-
-      // 解説エリアリセット
-      document.getElementById('quiz-explanation-box').classList.add('hidden');
-      document.getElementById('btn-submit-answer').classList.remove('hidden');
-      document.getElementById('btn-next-question').classList.add('hidden');
-    }
-
-    // 選択肢クリック処理
-    function selectOption(origIndex, element, isMulti) {
-      if (state.currentQuiz.isSubmitted) return;
-
-      const qState = state.currentQuiz;
-
-      if (isMulti) {
-        // 複数選択
-        if (qState.userSelections.includes(origIndex)) {
-          qState.userSelections = qState.userSelections.filter(i => i !== origIndex);
-          element.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
-          element.querySelector('.option-check-icon').innerHTML = '';
-          element.querySelector('.option-check-icon').className = 'option-check-icon w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center shrink-0 text-xs';
-        } else {
-          qState.userSelections.push(origIndex);
-          element.classList.add('border-indigo-600', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
-          element.querySelector('.option-check-icon').innerHTML = '<i class="fas fa-check text-indigo-600 dark:text-indigo-400"></i>';
-          element.querySelector('.option-check-icon').className = 'option-check-icon w-5 h-5 rounded-full border border-indigo-600 bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center shrink-0 text-xs';
-        }
-      } else {
-        // 単一選択
-        qState.userSelections = [origIndex];
-        const container = document.getElementById('quiz-options-container');
-        Array.from(container.children).forEach(child => {
-          child.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
-          child.querySelector('.option-check-icon').innerHTML = '';
-          child.querySelector('.option-check-icon').className = 'option-check-icon w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center shrink-0 text-xs';
-        });
-
-        element.classList.add('border-indigo-600', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
-        element.querySelector('.option-check-icon').innerHTML = '<i class="fas fa-circle text-xs text-indigo-600 dark:text-indigo-400"></i>';
-        element.querySelector('.option-check-icon').className = 'option-check-icon w-5 h-5 rounded-full border border-indigo-600 flex items-center justify-center shrink-0 text-xs';
-      }
-    }
-
-    // 解答送信
-    function submitAnswer() {
-      const qState = state.currentQuiz;
-      if (qState.userSelections.length === 0) {
-        alert('解答を選択してください。');
-        return;
-      }
-
-      qState.isSubmitted = true;
-      const q = qState.questions[qState.currentIndex];
-
-      // 正解判定
-      const sortedUser = [...qState.userSelections].sort();
-      const sortedAns = [...q.answers].sort();
-      const isCorrect = JSON.stringify(sortedUser) === JSON.stringify(sortedAns);
-
-      // 記録更新
-      state.userAnswers[q.id] = { answers: sortedUser, isCorrect: isCorrect };
-      if (isCorrect) {
-        state.wrongQuestions = state.wrongQuestions.filter(id => id !== q.id);
-      } else {
-        if (!state.wrongQuestions.includes(q.id)) {
-          state.wrongQuestions.push(q.id);
-        }
-      }
-      qState.results.push(isCorrect);
-      saveStorage();
-
-      // UIハイライト処理
-      const container = document.getElementById('quiz-options-container');
-      Array.from(container.children).forEach(child => {
-        const idx = parseInt(child.dataset.origIdx);
-        const isTargetAns = q.answers.includes(idx);
-        const isUserSelected = qState.userSelections.includes(idx);
-
-        if (isTargetAns) {
-          child.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 flex items-center justify-between space-x-3";
-          child.querySelector('.option-check-icon').innerHTML = '<i class="fas fa-check text-emerald-600"></i>';
-          child.querySelector('.option-check-icon').className = 'option-check-icon w-5 h-5 rounded-full border border-emerald-500 bg-emerald-200 dark:bg-emerald-800 flex items-center justify-center shrink-0 text-xs';
-        } else if (isUserSelected && !isTargetAns) {
-          child.className = "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 flex items-center justify-between space-x-3";
-          child.querySelector('.option-check-icon').innerHTML = '<i class="fas fa-times text-rose-600"></i>';
-          child.querySelector('.option-check-icon').className = 'option-check-icon w-5 h-5 rounded-full border border-rose-500 bg-rose-200 dark:bg-rose-800 flex items-center justify-center shrink-0 text-xs';
-        }
-      });
-
-      // 解説表示
-      const expBox = document.getElementById('quiz-explanation-box');
-      const expTitle = document.getElementById('quiz-result-title');
-      const expText = document.getElementById('quiz-explanation-text');
-
-      expBox.classList.remove('hidden');
-      if (isCorrect) {
-        expBox.className = "p-5 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30 space-y-3";
-        expTitle.className = "flex items-center space-x-2 font-bold text-lg text-emerald-600 dark:text-emerald-400";
-        expTitle.innerHTML = '<i class="far fa-check-circle text-2xl"></i> <span>正解！</span>';
-      } else {
-        expBox.className = "p-5 rounded-xl border border-rose-200 dark:border-rose-800/60 bg-rose-50/60 dark:bg-rose-950/30 space-y-3";
-        expTitle.className = "flex items-center space-x-2 font-bold text-lg text-rose-600 dark:text-rose-400";
-        expTitle.innerHTML = '<i class="far fa-times-circle text-2xl"></i> <span>不正解...</span>';
-      }
-
-      expText.textContent = q.explanation;
-
-      document.getElementById('btn-submit-answer').classList.add('hidden');
-      document.getElementById('btn-next-question').classList.remove('hidden');
-    }
-
-    // 次の問題へ
-    function nextQuestion() {
-      const qState = state.currentQuiz;
-      qState.currentIndex++;
-
-      if (qState.currentIndex < qState.questions.length) {
-        renderCurrentQuestion();
-      } else {
-        showQuizResult();
-      }
-    }
-
-    // 結果表示
-    function showQuizResult() {
-      document.getElementById('view-quiz').classList.add('hidden');
-      document.getElementById('view-result').classList.remove('hidden');
-
-      const qState = state.currentQuiz;
-      const total = qState.questions.length;
-      const correctCount = qState.results.filter(r => r).length;
-      const percent = Math.round((correctCount / total) * 100);
-
-      document.getElementById('result-score-percent').textContent = `${percent}%`;
-      document.getElementById('result-score-detail').textContent = `${total}問中 ${correctCount}問正解`;
-    }
-
-    function restartCurrentQuiz() {
-      startMode(state.currentQuiz.mode, state.currentQuiz.sectionId);
-    }
-
-    // ブックマーク切り替え
-    function updateBookmarkIconState(qId) {
-      const btn = document.getElementById('quiz-bookmark-btn');
-      if (state.bookmarks.includes(qId)) {
-        btn.className = "text-amber-500 text-xl transition";
-        btn.innerHTML = '<i class="fas fa-bookmark"></i>';
-      } else {
-        btn.className = "text-slate-400 hover:text-amber-500 text-xl transition";
-        btn.innerHTML = '<i class="far fa-bookmark"></i>';
-      }
-    }
-
-    function toggleBookmarkCurrent() {
-      const q = state.currentQuiz.questions[state.currentQuiz.currentIndex];
-      if (state.bookmarks.includes(q.id)) {
-        state.bookmarks = state.bookmarks.filter(id => id !== q.id);
-      } else {
-        state.bookmarks.push(q.id);
-      }
-      saveStorage();
-      updateBookmarkIconState(q.id);
-    }
-  </script>
+  `).join("");
+}
+
+function retrySessionWrong() {
+  const wrongItems = sessionResults.filter(r => !r.isCorrect).map(r => r.item);
+  if (wrongItems.length === 0) return;
+  sessionQuestions = wrongItems;
+  currentIndex = 0;
+  sessionResults = [];
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  renderQuestion();
+}
+
+function backToMenu() {
+  updateWrongButton();
+  document.getElementById("header-badge").textContent = "全90問";
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+}
+
+updateWrongButton();
+</script>
 </body>
 </html>
